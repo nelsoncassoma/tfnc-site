@@ -1,6 +1,35 @@
 
 <!DOCTYPE html>
 <html lang="pt">
+    <script>
+  // Executa assim que a página carrega
+  document.addEventListener("DOMContentLoaded", function () {
+    // Trechos de texto que devem ser removidos da tela
+    const textosParaRemover = [
+      "/* GRUPC TELEFONE E WHATSAPP COM BANDEIRA */",
+      ".phone-group f display..",
+      "< nelsondomingoscassoma-collab..."
+    ];
+
+    // Percorre todos os elementos de texto visíveis no corpo da página
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      null,
+      false
+    );
+
+    let no;
+    while ((no = walker.nextNode())) {
+      textosParaRemover.forEach((trecho) => {
+        if (no.nodeValue.includes(trecho)) {
+          no.nodeValue = no.nodeValue.replace(trecho, "");
+        }
+      });
+    }
+  });
+</script>
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
