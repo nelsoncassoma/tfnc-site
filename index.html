@@ -5,7 +5,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TF-NC | Comércio Geral</title>
-<style>
+<style> /* GRUPO TELEFONE E WHATSAPP COM BANDEIRA */
+.phone-group {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.phone-group select {
+    width: 155px;
+    flex-shrink: 0;
+    margin: 0;
+    background: #fff;
+}
+
+.phone-group input {
+    flex: 1;
+    margin: 0;
+}
+
+.partner-form label {
+    display: block;
+    font-weight: bold;
+    color: #101820;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 12px 0;
+    font-size: 13px;
+    color: #444;
+}
+
+.checkbox-row input {
+    width: auto;
+    margin: 0;
+}
+  <title>TF-NC | Comércio Geral</title>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:#263238;background:#f5f6f7;line-height:1.6}
 header{background:#101820;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
@@ -38,7 +78,25 @@ footer{background:#101820;color:white;text-align:center;padding:30px 8%;font-siz
 <a href="#servicos">Serviços</a>
 <a href="#contactos">Contactos</a>
 </nav>
-</header>
+</header> <!DOCTYPE html>
+<html lang="pt">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TF-NC | Comércio Geral</title>
+
+<style>
+
+/* AQUI FICA TODO O CSS QUE ENVIASTE */
+
+</style>
+
+</head>
+<body>
+
+<!-- AQUI COMEÇA O SITE TF-NC -->
 
 <div class="hero" id="inicio">
 <h1>TF-NC COMÉRCIO GERAL</h1>
@@ -129,7 +187,167 @@ footer{background:#101820;color:white;text-align:center;padding:30px 8%;font-siz
 </section>
 
 
-<footer>
+<footer>   
+<section id="registo-parceiros" class="tfnc-registration">
+  <div class="registration-container">
+
+    <div class="registration-heading">
+      <span class="registration-tag">TF-NC BUSINESS NETWORK</span>
+      <h2>Registo de Parceiros e Fornecedores</h2>
+      <p>
+        Estabeleça uma relação comercial com a TF-NC.
+        Estamos abertos a parcerias nacionais e internacionais.
+      </p>
+    </div>
+
+    <form id="partnerForm"> <header>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#registo-parceiros">Registo de Parceiros</a>
+        <a href="#contactos">Contactos</a>
+    </nav>
+</header>
+<header>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#registo-parceiros">Registo de Parceiros</a>
+        <a href="#contactos">Contactos</a>
+    </nav>
+</header>
+
+
+      <h3>1. Identificação da empresa</h3>
+
+      <div class="registration-grid">
+        <div class="registration-field">
+          <label>Nome da empresa *</label>
+          <input name="empresa" required placeholder="Nome comercial">
+        </div>
+
+        <div class="registration-field">
+          <label>País de origem *</label>
+          <select name="pais" id="pais" required>
+            <option value="">Seleccione o país</option>
+            <option value="Angola">🇦🇴 Angola</option>
+            <option value="Portugal">🇵🇹 Portugal</option>
+            <option value="Brasil">🇧🇷 Brasil</option>
+            <option value="África do Sul">🇿🇦 África do Sul</option>
+            <option value="Moçambique">🇲🇿 Moçambique</option>
+            <option value="China">🇨🇳 China</option>
+            <option value="Estados Unidos">🇺🇸 Estados Unidos</option>
+            <option value="Reino Unido">🇬🇧 Reino Unido</option>
+            <option value="Alemanha">🇩🇪 Alemanha</option>
+            <option value="Outro">🌍 Outro país</option>
+          </select>
+        </div>
+
+        <div class="registration-field">
+          <label>Website da empresa</label>
+          <input type="url" name="website"
+                 placeholder="https://www.empresa.com">
+        </div>
+
+        <div class="registration-field">
+          <label>Nome do representante *</label>
+          <input name="representante" required
+                 placeholder="Nome completo">
+        </div>
+      </div>
+
+      <h3>2. Contactos institucionais</h3>
+
+      <div class="registration-grid">
+        <div class="registration-field">
+          <label>E-mail empresarial *</label>
+          <input type="email" name="email" required
+                 placeholder="empresa@dominio.com">
+        </div>
+
+        <div class="registration-field">
+          <label>Telefone *</label>
+          <input type="tel" name="telefone" required
+                 placeholder="+244 900 000 000">
+        </div>
+
+        <div class="registration-field">
+          <label>WhatsApp</label>
+          <input type="tel" name="whatsapp"
+                 placeholder="+244 900 000 000">
+        </div>
+
+        <div class="registration-field">
+          <label>Localização / Endereço</label>
+          <input name="endereco" placeholder="Cidade e endereço">
+        </div>
+      </div>
+
+      <h3>3. Perfil comercial</h3>
+
+      <div class="registration-grid">
+        <div class="registration-field">
+          <label>Tipo de relação comercial *</label>
+          <select name="categoria" required>
+            <option value="">Seleccione</option>
+            <option>Parceiro comercial</option>
+            <option>Fornecedor</option>
+            <option>Fabricante</option>
+            <option>Distribuidor</option>
+            <option>Representante internacional</option>
+            <option>Investidor</option>
+            <option>Prestador de serviços</option>
+          </select>
+        </div>
+
+        <div class="registration-field">
+          <label>Área de actividade *</label>
+          <select name="atividade" required>
+            <option value="">Seleccione</option>
+            <option>Alimentação e bebidas</option>
+            <option>Importação e exportação</option>
+            <option>Indústria e produção</option>
+            <option>Construção e materiais</option>
+            <option>Tecnologia e informática</option>
+            <option>Logística e transportes</option>
+            <option>Saúde e bem-estar</option>
+            <option>Agricultura</option>
+            <option>Comércio geral</option>
+            <option>Outros serviços</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="registration-field">
+        <label>Produtos ou serviços oferecidos *</label>
+        <textarea name="produtos" required rows="4"
+          placeholder="Descreva os produtos, marcas ou serviços..."></textarea>
+      </div>
+
+      <div class="registration-field">
+        <label>Proposta ou mensagem comercial</label>
+        <textarea name="mensagem" rows="5"
+          placeholder="Apresente a sua proposta de parceria..."></textarea>
+      </div>
+
+      <div class="registration-consent">
+        <input type="checkbox" id="consentimento" required>
+        <label for="consentimento">
+          Autorizo a utilização destes dados para análise
+          e contacto comercial pela TF-NC.
+        </label>
+      </div>
+
+      <button type="submit" class="registration-submit">
+        Enviar candidatura comercial
+      </button>
+
+      <p id="partnerStatus" role="status"></p>
+
+    </form>
+  </div>
+</section>
+
 <p>© 2026 TF-NC. Todos os direitos reservados.</p>
 <p>Angola | Comércio, Importação, Exportação e Serviços</p>
 </footer>
