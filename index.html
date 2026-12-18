@@ -56,9 +56,6 @@
       </nav>
 
       <div class="flex items-center gap-2">
-        <button id="btnInten" type="button" class="px-3.5 py-2 rounded-lg bg-gold text-navy font-bold text-xs sm:text-sm hover:bg-gold-dark transition shadow" title="Atalho: /">
-          INTEN
-        </button>
         <a href="#contactos" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-white/10 border border-white/20 text-white font-semibold text-xs sm:text-sm hover:bg-white/20 transition">
           Parcerias
         </a>
@@ -94,9 +91,6 @@
         <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
           Solidez Institucional em <span class="text-gold">Comércio Geral</span>, Importação &amp; Exportação
         </h1>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          A <strong>TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</strong> conecta fornecedores internacionais e empresas nacionais — incluindo negociações avançadas com <strong>FUTURELIFE</strong> (8 produtos), <strong>BBB</strong> e <strong>FOZKUDIA</strong>.
-        </p>
         <div class="flex flex-wrap gap-3 pt-2">
           <a href="#parceiros" class="px-5 py-3 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-dark transition shadow-lg">
             Ver Parceiros &amp; FUTURELIFE
@@ -967,17 +961,21 @@
       { label: 'Painel de Administração & Supabase', keys: ['admin', 'criar', 'editar', 'supabase', 'backup'], action: () => { location.hash = '#admin'; } },
       { label: 'Contactos & WhatsApp', keys: ['contacto', 'whatsapp', 'email'], action: () => { location.hash = '#contactos'; } }
     ];
+    function openIntenModal() {
+      intenModal.classList.remove('hidden');
+      renderInten();
+      intenInput.focus();
+    }
     function renderInten() {
       const q = intenInput.value.trim().toLowerCase();
       const matches = INTEN_TARGETS.filter(t => !q || t.label.toLowerCase().includes(q) || t.keys.some(k => k.includes(q)));
       intenResults.innerHTML = matches.map((m, idx) => `<button type="button" data-idx="${idx}" class="w-full flex justify-between items-center px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-navy text-sm font-semibold text-navy"><span>${m.label}</span><span>→</span></button>`).join('') || '<div class="text-xs text-slate-500">Sem correspondência.</div>';
       intenResults.querySelectorAll('button').forEach(b => { b.onclick = () => { matches[+b.dataset.idx].action(); intenModal.classList.add('hidden'); }; });
     }
-    btnInten.onclick = () => { intenModal.classList.remove('hidden'); renderInten(); intenInput.focus(); };
     closeInten.onclick = () => intenModal.classList.add('hidden');
     intenInput.oninput = renderInten;
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) { e.preventDefault(); btnInten.click(); }
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) { e.preventDefault(); openIntenModal(); }
       if (e.key === 'Escape') { readerModal.classList.add('hidden'); intenModal.classList.add('hidden'); successModal.classList.add('hidden'); }
     });
 
