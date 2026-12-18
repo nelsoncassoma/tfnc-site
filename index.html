@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TF.NC — Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</title>
 
-  <!-- Meta Tags Institucionais & Open Graph (WhatsApp / LinkedIn / Facebook) -->
-  <meta name="description" content="TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA. NIF: 3000163139. Parcerias FUTURELIFE, BBB, FOZKUDIA e mercados internacionais." />
+  <meta name="description" content="TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA. NIF: 3000163139. Parcerias FUTURELIFE, BBB, FOZKUDIA, Notícias, Multimédia e Administração." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TF.NC, LDA. — Comércio Geral, Importação & Exportação" />
-  <meta property="og:description" content="Solidez institucional, importação, exportação e parcerias com FUTURELIFE (8 produtos), BBB e FOZKUDIA. NIF: 3000163139." />
+  <meta property="og:description" content="Solidez institucional, importação, exportação, FUTURELIFE (8 produtos), BBB, FOZKUDIA, Notícias e Multimédia. NIF: 3000163139." />
   <meta property="og:locale" content="pt_AO" />
   <meta name="theme-color" content="#0b1f3a" />
 
-  <!-- Favicon SVG Embutido -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23c9972e' font-family='Arial,sans-serif' font-weight='800' font-size='20'%3ETF.NC%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,52 +24,67 @@
     .text-navy { color: #0b1f3a; }
     .bg-gold { background-color: #c9972e; }
     .text-gold { color: #c9972e; }
-    .border-gold { border-color: #c9972e; }
     .hover\:bg-gold-dark:hover { background-color: #b08222; }
+    .chip { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0b1f3a; padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .chip.active { background: #0b1f3a; color: #ffffff; border-color: #0b1f3a; }
+    .tree { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; background: #0b1f3a; color: #e2e8f0; padding: 14px; border-radius: 12px; white-space: pre-wrap; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
   <!-- Header -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#inicio" class="flex items-center">
-        <div class="w-12 h-12 rounded-lg bg-gold flex items-center justify-center font-extrabold text-navy text-lg tracking-tight shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-3 shrink-0">
+        <div class="w-11 h-11 rounded-lg bg-gold flex items-center justify-center font-extrabold text-navy text-base tracking-tight shadow-md">
           TF.NC
+        </div>
+        <div class="hidden sm:block leading-tight">
+          <div class="text-xs font-semibold tracking-wide text-slate-200">NIF: 3000163139</div>
+          <div id="syncBadge" class="text-[11px] text-amber-300">Modo: LocalStorage</div>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
-        <a href="#sobre" class="hover:text-gold transition">Sobre Nós</a>
+      <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-200">
+        <a href="#sobre" class="hover:text-gold transition">Sobre</a>
         <a href="#servicos" class="hover:text-gold transition">Serviços</a>
         <a href="#parceiros" class="hover:text-gold transition">Parceiros</a>
-        <a href="#conformidade" class="hover:text-gold transition">Conformidade</a>
-        <a href="#faq" class="hover:text-gold transition">FAQ</a>
-        <a href="#contactos" class="px-4 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-dark transition shadow">
-          Contactos &amp; Parcerias
-        </a>
+        <a href="#noticias" class="hover:text-gold transition">Notícias</a>
+        <a href="#multimidia" class="hover:text-gold transition">Multimédia</a>
+        <a href="#admin" class="hover:text-gold transition">Admin</a>
+        <a href="#contactos" class="hover:text-gold transition">Contactos</a>
       </nav>
 
-      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/10 focus:outline-none" aria-label="Abrir menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <div class="flex items-center gap-2">
+        <button id="btnInten" type="button" class="px-3.5 py-2 rounded-lg bg-gold text-navy font-bold text-xs sm:text-sm hover:bg-gold-dark transition shadow" title="Atalho: /">
+          INTEN
+        </button>
+        <a href="#contactos" class="hidden sm:inline-flex px-3.5 py-2 rounded-lg bg-white/10 border border-white/20 text-white font-semibold text-xs sm:text-sm hover:bg-white/20 transition">
+          Parcerias
+        </a>
+        <button id="menuBtn" class="xl:hidden p-2 rounded-lg hover:bg-white/10 focus:outline-none" aria-label="Abrir menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-navy border-t border-white/10 px-4 py-4 space-y-3 text-sm">
+    <div id="mobileMenu" class="hidden xl:hidden bg-navy border-t border-white/10 px-4 py-4 space-y-2 text-sm">
       <a href="#sobre" class="block py-1.5 text-slate-200 hover:text-gold">Sobre Nós</a>
       <a href="#servicos" class="block py-1.5 text-slate-200 hover:text-gold">Serviços</a>
       <a href="#parceiros" class="block py-1.5 text-slate-200 hover:text-gold">Parceiros</a>
-      <a href="#conformidade" class="block py-1.5 text-slate-200 hover:text-gold">Conformidade</a>
+      <a href="#noticias" class="block py-1.5 text-slate-200 hover:text-gold">Notícias e Publicações</a>
+      <a href="#multimidia" class="block py-1.5 text-slate-200 hover:text-gold">Centro Multimédia</a>
+      <a href="#estrutura" class="block py-1.5 text-slate-200 hover:text-gold">Estrutura TF-NC</a>
+      <a href="#admin" class="block py-1.5 text-slate-200 hover:text-gold">Painel de Administração</a>
       <a href="#faq" class="block py-1.5 text-slate-200 hover:text-gold">FAQ</a>
       <a href="#contactos" class="block text-center py-2.5 rounded-lg bg-gold text-navy font-semibold">Contactos &amp; Parcerias</a>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section id="inicio" class="pt-28 pb-20 sm:pt-36 sm:pb-28 bg-navy text-white relative overflow-hidden">
+  <section id="inicio" class="pt-28 pb-20 sm:pt-36 sm:pb-24 bg-navy text-white relative overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-br from-navy via-[#112d54] to-[#081629] opacity-95"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
@@ -84,11 +97,14 @@
         <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
           A <strong>TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</strong> conecta fornecedores internacionais e empresas nacionais — incluindo negociações avançadas com <strong>FUTURELIFE</strong> (8 produtos), <strong>BBB</strong> e <strong>FOZKUDIA</strong>.
         </p>
-        <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#parceiros" class="px-6 py-3.5 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-dark transition shadow-lg">
-            Ver Parceiros &amp; Linha FUTURELIFE
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#parceiros" class="px-5 py-3 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-dark transition shadow-lg">
+            Ver Parceiros &amp; FUTURELIFE
           </a>
-          <a href="#contactos" class="px-6 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition">
+          <a href="#noticias" class="px-5 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition">
+            Notícias &amp; Arquivo
+          </a>
+          <a href="#contactos" class="px-5 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition">
             Falar com a Direção
           </a>
         </div>
@@ -104,8 +120,8 @@
           <div class="text-sm text-slate-300 mt-1">Negociações avançadas: FUTURELIFE, BBB e FOZKUDIA</div>
         </div>
         <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur">
-          <div class="text-3xl font-extrabold text-gold">2 Canais</div>
-          <div class="text-sm text-slate-300 mt-1">Atendimento direto com Administração e Direção Técnica</div>
+          <div class="text-3xl font-extrabold text-gold">5 Áreas</div>
+          <div class="text-sm text-slate-300 mt-1">Notícias, Comércio Int., Produtos, Parcerias e Artigos</div>
         </div>
         <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur">
           <div class="text-3xl font-extrabold text-gold">Luanda</div>
@@ -141,7 +157,6 @@
         </div>
       </div>
 
-      <!-- Cartão de Dados Legais & Institucionais -->
       <div class="lg:col-span-5 bg-navy text-white rounded-2xl p-7 shadow-xl space-y-5">
         <div class="flex items-center justify-between border-b border-white/15 pb-4">
           <div>
@@ -173,9 +188,9 @@
             <div>
               <div class="text-xs text-gold font-semibold uppercase tracking-wide">Representante Legal • Director Administrativo e Sócio</div>
               <div class="font-bold text-white">Nelson Domingos Cassoma</div>
-              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs text-slate-300 mt-1">
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-1">
                 <a href="tel:+244925199386" class="hover:text-gold">+244 925 199 386</a>
-                <span class="hidden sm:inline text-white/30">•</span>
+                <span class="text-white/30">•</span>
                 <a href="https://wa.me/244925199386" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">WhatsApp</a>
               </div>
               <a href="mailto:nelsondomingoscassoma@gmail.com" class="text-xs text-amber-300 hover:underline break-all block mt-0.5">
@@ -186,9 +201,9 @@
             <div class="pt-2 border-t border-white/10">
               <div class="text-xs text-gold font-semibold uppercase tracking-wide">Director Técnico e Sócio</div>
               <div class="font-bold text-white">Tomás Mateus Futa</div>
-              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs text-slate-300 mt-1">
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-1">
                 <a href="tel:+244923242939" class="hover:text-gold">+244 923 242 939</a>
-                <span class="hidden sm:inline text-white/30">•</span>
+                <span class="text-white/30">•</span>
                 <a href="https://wa.me/244923242939" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">WhatsApp</a>
               </div>
             </div>
@@ -210,25 +225,22 @@
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
           <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-xl mb-4">🌐</div>
           <h3 class="font-bold text-navy text-lg mb-2">Importação &amp; Exportação</h3>
           <p class="text-sm text-slate-600 leading-relaxed">Prospeção de fabricantes, negociação internacional, logística aduaneira e introdução de produtos no mercado angolano.</p>
         </div>
-
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
           <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-xl mb-4">📦</div>
           <h3 class="font-bold text-navy text-lg mb-2">Comércio Geral &amp; Distribuição</h3>
           <p class="text-sm text-slate-600 leading-relaxed">Fornecimento contínuo de bens alimentares, produtos de consumo e equipamentos para retalho e empresas.</p>
         </div>
-
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
           <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-xl mb-4">🛠️</div>
           <h3 class="font-bold text-navy text-lg mb-2">Prestação de Serviços</h3>
           <p class="text-sm text-slate-600 leading-relaxed">Apoio técnico, logística operacional e soluções personalizadas conforme as necessidades de cada contrato.</p>
         </div>
-
-        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
           <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-xl mb-4">🤝</div>
           <h3 class="font-bold text-navy text-lg mb-2">Parcerias Corporativas</h3>
           <p class="text-sm text-slate-600 leading-relaxed">Estruturação de alianças comerciais sólidas com distribuidores nacionais e marcas internacionais.</p>
@@ -237,7 +249,7 @@
     </div>
   </section>
 
-  <!-- Parceiros & Linhas em Negociação Avançada -->
+  <!-- Parceiros -->
   <section id="parceiros" class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -250,14 +262,13 @@
         </div>
 
         <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
-          <button onclick="filterPartners('all')" data-filter="all" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold bg-navy text-white transition">Todos</button>
-          <button onclick="filterPartners('nacional')" data-filter="nacional" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition">Nacionais</button>
-          <button onclick="filterPartners('internacional')" data-filter="internacional" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition">Internacionais</button>
+          <button type="button" onclick="filterPartners('all')" data-filter="all" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold bg-navy text-white transition">Todos</button>
+          <button type="button" onclick="filterPartners('nacional')" data-filter="nacional" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition">Nacionais</button>
+          <button type="button" onclick="filterPartners('internacional')" data-filter="internacional" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition">Internacionais</button>
         </div>
       </div>
 
-      <div id="partnersGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- FUTURELIFE -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="partner-card internacional p-6 rounded-2xl border-2 border-gold/50 bg-slate-50 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -265,10 +276,8 @@
               <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Negociação Avançada</span>
             </div>
             <h3 class="font-extrabold text-navy text-xl">FUTURELIFE®</h3>
-            <p class="text-sm text-slate-600 mt-1">
-              Prospeção e importação direta da linha nutricional (8 produtos em abordagem comercial):
-            </p>
-            <ul class="mt-3 grid grid-cols-1 gap-1.5 text-xs text-slate-700 font-medium">
+            <p class="text-sm text-slate-600 mt-1">Prospeção e importação direta da linha nutricional (8 produtos):</p>
+            <ul class="mt-3 grid grid-cols-1 gap-1 text-xs text-slate-700 font-medium">
               <li>• High Energy</li>
               <li>• Smart Oats</li>
               <li>• High Energy Shake</li>
@@ -279,12 +288,11 @@
               <li>• Bran + Flakes</li>
             </ul>
           </div>
-          <a href="#contactos" onclick="prefillInquiry('FUTURELIFE — 8 produtos (High Energy, Smart Oats, High Energy Shake, Beauti Food Collagen – 28 Day, High Protein, Crunch Granola, Mothers Food, Bran + Flakes)')" class="text-xs font-bold text-gold hover:underline mt-5 inline-block">
+          <a href="#contactos" onclick="prefillInquiry('FUTURELIFE — 8 produtos')" class="text-xs font-bold text-gold hover:underline mt-5 inline-block">
             Solicitar dossier / cotação FUTURELIFE →
           </a>
         </div>
 
-        <!-- BBB -->
         <div class="partner-card nacional internacional p-6 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -296,12 +304,11 @@
               Parceiro em fase de negociação avançada para cooperação comercial, abastecimento e articulação de fornecimentos.
             </p>
           </div>
-          <a href="#contactos" onclick="prefillInquiry('Parceria / Fornecimento — BBB (negociação avançada)')" class="text-xs font-bold text-gold hover:underline mt-5 inline-block">
+          <a href="#contactos" onclick="prefillInquiry('Parceria / Fornecimento — BBB')" class="text-xs font-bold text-gold hover:underline mt-5 inline-block">
             Tratar assunto com a direção (BBB) →
           </a>
         </div>
 
-        <!-- FOZKUDIA -->
         <div class="partner-card nacional internacional p-6 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between shadow-sm">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -313,7 +320,7 @@
               Parceiro em negociação avançada para operações comerciais, distribuição e parcerias institucionais.
             </p>
           </div>
-          <a href="#contactos" onclick="prefillInquiry('Parceria / Fornecimento — FOZKUDIA (negociação avançada)')" class="text-xs font-bold text-gold hover:underline mt-5 inline-block">
+          <a href="#contactos" onclick="prefillInquiry('Parceria / Fornecimento — FOZKUDIA')" class="text-xs font-bold text-gold hover:underline mt-5 inline-block">
             Tratar assunto com a direção (FOZKUDIA) →
           </a>
         </div>
@@ -321,354 +328,666 @@
     </div>
   </section>
 
-  <!-- Conformidade & Dossier Institucional -->
-  <section id="conformidade" class="py-16 bg-navy text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-8 space-y-3">
-        <div class="text-gold font-bold text-xs uppercase tracking-widest">Transparência &amp; Compliance</div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold">Documentação Institucional Pronta para Auditoria e Parcerias</h2>
-        <p class="text-slate-300 text-sm leading-relaxed">
-          Para processos de homologação de fornecedores, instituições financeiras e contratos internacionais, a TF.NC disponibiliza sob pedido a sua Ficha Cadastral, NIF (<strong>3000163139</strong>), Certidão Comercial, Licenças de Operação e Acordos de Confidencialidade (NDA).
-        </p>
+  <!-- Notícias e Publicações -->
+  <section id="noticias" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+        <div>
+          <div class="text-gold font-bold text-xs uppercase tracking-widest">Área Editorial &amp; Arquivo</div>
+          <h2 class="text-3xl font-extrabold text-navy mt-1">Notícias e Publicações</h2>
+          <p class="text-slate-600 text-sm mt-1">Comunicados, comércio internacional, produtos, parcerias e artigos institucionais.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="viewGrid" type="button" class="chip active">Grelha</button>
+          <button id="viewArchive" type="button" class="chip">Arquivo</button>
+        </div>
       </div>
-      <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
-        <a href="mailto:Tfnccomerciogeralimportacaoexp@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Dossier%20Institucional%20TF.NC" class="text-center px-5 py-3 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-dark transition">
-          Solicitar Company Profile (E-mail)
-        </a>
-        <a href="https://wa.me/244925199386?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20o%20Dossier%20Institucional%20e%20documenta%C3%A7%C3%A3o%20da%20TF.NC." target="_blank" rel="noopener" class="text-center px-5 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition">
-          Pedir Documentação via WhatsApp
-        </a>
+
+      <div id="catBar" class="flex flex-wrap gap-2 mb-3"></div>
+      <div id="catDesc" class="bg-white border-l-4 border-amber-500 rounded-xl p-3.5 text-sm text-slate-700 mb-4 shadow-sm"></div>
+
+      <div class="flex flex-wrap gap-3 mb-6">
+        <input id="searchInput" type="search" placeholder="Pesquisar títulos, resumo ou texto..." class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+        <select id="sortSelect" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+          <option value="newest">Mais recentes</option>
+          <option value="oldest">Mais antigas</option>
+          <option value="title">Título (A–Z)</option>
+        </select>
+      </div>
+
+      <div id="postsContainer"></div>
+    </div>
+  </section>
+
+  <!-- Centro Multimédia -->
+  <section id="multimidia" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <div class="text-gold font-bold text-xs uppercase tracking-widest">Áudio, Vídeo &amp; Troca</div>
+        <h2 class="text-3xl font-extrabold text-navy mt-1">Centro Multimédia &amp; Troca de Ficheiros</h2>
+        <p class="text-slate-600 text-sm mt-1">Publicar, ouvir e ver vídeos/áudios (incluindo YouTube/Vimeo), gravar voz e receber/enviar ficheiros.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-navy text-lg">Reprodutor de Vídeo &amp; Áudio</h3>
+          <div id="embedWrap" class="hidden aspect-video w-full rounded-xl overflow-hidden bg-black">
+            <iframe id="embedFrame" class="w-full h-full" allowfullscreen></iframe>
+          </div>
+          <video id="mainVideo" controls playsinline class="w-full rounded-xl bg-black max-h-64"></video>
+          <audio id="mainAudio" controls class="w-full"></audio>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="mediaTitle" placeholder="Título do conteúdo" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+            <select id="mediaType" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+              <option value="video">Vídeo (MP4/WebM/YouTube/Vimeo)</option>
+              <option value="audio">Áudio (MP3/WAV/OGG ou URL)</option>
+              <option value="image">Imagem / Fotografia</option>
+            </select>
+            <input id="mediaUrl" placeholder="URL direto ou link YouTube/Vimeo" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+            <input id="mediaFile" type="file" accept="video/*,audio/*,image/*" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+          </div>
+          <button id="btnAddMedia" type="button" class="px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm hover:opacity-95">
+            Publicar na Biblioteca
+          </button>
+          <div id="mediaList" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-navy text-lg">Gravador de Voz &amp; Caixa Bidirecional</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btnRecStart" type="button" class="px-4 py-2.5 rounded-xl bg-navy text-white font-bold text-sm">Gravar Áudio</button>
+            <button id="btnRecStop" type="button" disabled class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-sm disabled:opacity-40">Parar</button>
+            <span id="recStatus" class="text-xs text-slate-600 font-medium">Pronto</span>
+          </div>
+          <div>
+            <label for="inboxUpload" class="block text-xs font-semibold text-slate-700 mb-1.5">Receber / Enviar (fotos, imagens, áudio e vídeo):</label>
+            <input id="inboxUpload" type="file" multiple accept="image/*,audio/*,video/*" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+          </div>
+          <div id="inboxList" class="space-y-2"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Contactos & Comunicações -->
-  <section id="contactos" class="py-20 bg-slate-100 border-t border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
-      <!-- Info lateral -->
-      <div class="lg:col-span-5 space-y-6">
-        <div>
-          <div class="text-gold font-bold text-xs uppercase tracking-widest">Contactos Diretos</div>
-          <h2 class="text-3xl font-extrabold text-navy mt-2">Fale com a TF.NC</h2>
-          <p class="text-slate-600 mt-2 text-sm">
-            Escolha o canal mais conveniente ou preencha o formulário ao lado indicando como prefere receber as nossas comunicações (E-mail, SMS ou WhatsApp).
-          </p>
-        </div>
+  <!-- Conformidade & Estrutura -->
+  <section id="estrutura" class="py-16 bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="text-gold font-bold text-xs uppercase tracking-widest">Transparência, Compliance &amp; Arquitetura</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Documentação Institucional &amp; Estrutura TF-NC/</h2>
+        <div class="tree">TF-NC/
+├── index.html
+├── assets/ (css, js, images, documents)
+├── admin/ (index, dashboard, noticias, produtos, contactos, utilizadores)
+└── config/supabase.js</div>
+      </div>
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <button id="btnExportJson" type="button" class="px-5 py-3 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-dark transition">
+          Exportar Backup JSON Completo
+        </button>
+        <button id="btnResetSeed" type="button" class="px-5 py-3 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition">
+          Repor Conteúdos Iniciais
+        </button>
+      </div>
+    </div>
+  </section>
 
-        <div class="space-y-4">
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-xs font-bold text-gold uppercase tracking-wide">E-mail Geral da Empresa</div>
-            <a href="mailto:Tfnccomerciogeralimportacaoexp@gmail.com" class="text-sm font-semibold text-navy hover:underline break-all block mt-1">
-              Tfnccomerciogeralimportacaoexp@gmail.com
-            </a>
-          </div>
+  <!-- Painel de Administração -->
+  <section id="admin" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <div class="text-gold font-bold text-xs uppercase tracking-widest">Gestão Interna</div>
+        <h2 class="text-3xl font-extrabold text-navy mt-1">Painel de Administração</h2>
+        <p class="text-slate-600 text-sm mt-1">Persistência local com sincronização opcional via Supabase REST API.</p>
+      </div>
 
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-xs font-bold text-gold uppercase tracking-wide">Representante Legal • Director Administrativo e Sócio</div>
-            <div class="font-bold text-navy mt-1">Nelson Domingos Cassoma</div>
-            <a href="mailto:nelsondomingoscassoma@gmail.com" class="text-xs text-slate-600 hover:underline break-all block mt-0.5">
-              nelsondomingoscassoma@gmail.com
-            </a>
-            <div class="flex flex-wrap gap-2 mt-3">
-              <a href="tel:+244925199386" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold hover:opacity-90">
-                📞 +244 925 199 386
-              </a>
-              <a href="https://wa.me/244925199386" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
-                WhatsApp
-              </a>
-            </div>
-          </div>
+      <div id="adminTabs" class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-tab="tabPosts" class="chip active">Notícias</button>
+        <button type="button" data-tab="tabProducts" class="chip">Produtos</button>
+        <button type="button" data-tab="tabContacts" class="chip">Contactos</button>
+        <button type="button" data-tab="tabSupabase" class="chip">Supabase &amp; Backup</button>
+      </div>
 
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-            <div class="text-xs font-bold text-gold uppercase tracking-wide">Director Técnico e Sócio</div>
-            <div class="font-bold text-navy mt-1">Tomás Mateus Futa</div>
-            <div class="flex flex-wrap gap-2 mt-3">
-              <a href="tel:+244923242939" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold hover:opacity-90">
-                📞 +244 923 242 939
-              </a>
-              <a href="https://wa.me/244923242939" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
-                WhatsApp
-              </a>
-            </div>
+      <div id="tabPosts" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-6">
+        <form id="postForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <input type="hidden" id="postId" />
+          <input id="postTitle" placeholder="Título da publicação" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <select id="postCategory" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+            <option value="Notícias">Notícias</option>
+            <option value="Comércio Internacional">Comércio Internacional</option>
+            <option value="Produtos">Produtos</option>
+            <option value="Parcerias">Parcerias</option>
+            <option value="Artigos">Artigos</option>
+          </select>
+          <input id="postDate" type="date" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="postImage" type="file" accept="image/*" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+          <input id="postSummary" placeholder="Resumo curto" required class="sm:col-span-2 lg:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <textarea id="postContent" rows="3" placeholder="Conteúdo completo..." required class="sm:col-span-2 lg:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+          <div class="sm:col-span-2 lg:col-span-4 flex gap-2">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm">Guardar Publicação</button>
+            <button type="button" id="btnResetPostForm" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold">Limpar</button>
           </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-xs text-slate-600">
-            <strong class="text-navy">NIF:</strong> 3000163139 &nbsp;|&nbsp;
-            <strong class="text-navy">Sede:</strong> Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Luanda, Angola.
-          </div>
+        </form>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead><tr class="border-b border-slate-300"><th class="py-2">Título</th><th class="py-2">Categoria</th><th class="py-2">Data</th><th class="py-2">Ações</th></tr></thead>
+            <tbody id="adminPostsBody"></tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Formulário -->
-      <div class="lg:col-span-7 bg-white rounded-2xl p-7 sm:p-9 border border-slate-200 shadow-sm">
-        <h3 class="text-xl font-bold text-navy mb-1">Registo de Contacto &amp; Preferências de Comunicação</h3>
-        <p class="text-xs text-slate-500 mb-6">Preencha os seus dados para enviar a sua mensagem diretamente via WhatsApp ou registar o pedido.</p>
+      <div id="tabProducts" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-6">
+        <form id="productForm" class="grid sm:grid-cols-3 gap-3">
+          <input id="prodName" placeholder="Nome do produto" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="prodLine" placeholder="Linha / Categoria" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="prodDesc" placeholder="Descrição comercial" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <button type="submit" class="sm:col-span-3 justify-self-start px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm">Adicionar Produto</button>
+        </form>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead><tr class="border-b border-slate-300"><th class="py-2">Produto</th><th class="py-2">Linha</th><th class="py-2">Descrição</th></tr></thead>
+            <tbody id="adminProductsBody"></tbody>
+          </table>
+        </div>
+      </div>
 
-        <form id="contactForm" name="contacto-tfnc" class="space-y-4">
+      <div id="tabContacts" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-6">
+        <form id="adminContactForm" class="grid sm:grid-cols-3 gap-3">
+          <input id="contName" placeholder="Nome / Empresa" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="contEmail" placeholder="Email ou telefone" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="contMsg" placeholder="Assunto / Mensagem" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <button type="submit" class="sm:col-span-3 justify-self-start px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm">Registar Contacto</button>
+        </form>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead><tr class="border-b border-slate-300"><th class="py-2">Nome</th><th class="py-2">Contacto</th><th class="py-2">Mensagem</th></tr></thead>
+            <tbody id="adminContactsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tabSupabase" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+        <div class="grid sm:grid-cols-3 gap-3">
+          <input id="sbUrl" placeholder="Supabase URL (https://xxxx.supabase.co)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="sbKey" placeholder="Supabase Anon Key" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+          <input id="importJsonFile" type="file" accept="application/json" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnSaveSb" type="button" class="px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm">Guardar &amp; Testar Ligação</button>
+          <button id="btnPushSb" type="button" class="px-5 py-2.5 rounded-xl bg-gold text-navy font-bold text-sm">Sincronizar para Supabase</button>
+        </div>
+        <p id="sbStatus" class="text-xs text-slate-600">Modo ativo: LocalStorage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contactos -->
+  <section id="contactos" class="py-20 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="text-gold font-bold text-xs uppercase tracking-widest">Contactos Diretos</div>
+        <h2 class="text-3xl font-extrabold text-navy">Fale com a TF.NC</h2>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 text-sm space-y-2">
+          <div><strong>Geral:</strong> <a href="mailto:Tfnccomerciogeralimportacaoexp@gmail.com" class="text-navy underline break-all">Tfnccomerciogeralimportacaoexp@gmail.com</a></div>
+          <div><strong>Nelson Domingos Cassoma:</strong> <a href="tel:+244925199386">+244 925 199 386</a></div>
+          <div><strong>Tomás Mateus Futa:</strong> <a href="tel:+244923242939">+244 923 242 939</a></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
+        <form id="contactForm" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo / Responsável *</label>
-              <input id="fNome" name="nome" type="text" required placeholder="Ex.: João Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Empresa / Instituição</label>
-              <input id="fEmpresa" name="empresa" type="text" placeholder="Ex.: Empresa, LDA." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
-            </div>
+            <input id="fNome" type="text" required placeholder="Nome Completo *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <input id="fEmpresa" type="text" placeholder="Empresa / Instituição" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
           </div>
-
           <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail Profissional *</label>
-              <input id="fEmail" name="email" type="email" required placeholder="nome@empresa.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Parceiro</label>
-              <select id="fTipo" name="tipo_parceiro" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none">
-                <option>Parceiro Nacional (Angola)</option>
-                <option>Parceiro Internacional</option>
-                <option>Cliente Corporativo</option>
-                <option>Fornecedor / Fabricante</option>
-              </select>
-            </div>
+            <input id="fEmail" type="email" required placeholder="E-mail Profissional *" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <select id="fTipo" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+              <option>Parceiro Nacional (Angola)</option>
+              <option>Parceiro Internacional</option>
+              <option>Cliente Corporativo</option>
+              <option>Fornecedor / Fabricante</option>
+            </select>
           </div>
-
-          <!-- Telefone com código de país e bandeira -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / SMS / WhatsApp *</label>
-            <div class="flex gap-2">
-              <select id="countryCode" name="codigo_pais" class="w-40 sm:w-44 px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-amber-400 outline-none">
-                <option value="+244" selected>🇦🇴 +244 (Angola)</option>
-                <option value="+351">🇵🇹 +351 (Portugal)</option>
-                <option value="+27">🇿🇦 +27 (África do Sul)</option>
-                <option value="+55">🇧🇷 +55 (Brasil)</option>
-                <option value="+258">🇲🇿 +258 (Moçambique)</option>
-                <option value="+238">🇨🇻 +238 (Cabo Verde)</option>
-                <option value="+1">🇺🇸 +1 (EUA/Canadá)</option>
-                <option value="+44">🇬🇧 +44 (Reino Unido)</option>
-                <option value="+33">🇫🇷 +33 (França)</option>
-                <option value="+34">🇪🇸 +34 (Espanha)</option>
-                <option value="+86">🇨🇳 +86 (China)</option>
-                <option value="+971">🇦🇪 +971 (Emirados)</option>
-              </select>
-              <input id="fTelefone" name="telefone" type="tel" required placeholder="925 000 000" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
-            </div>
+          <div class="flex gap-2">
+            <select id="countryCode" class="w-36 px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="+244" selected>🇦🇴 +244</option>
+              <option value="+351">🇵🇹 +351</option>
+              <option value="+27">🇿🇦 +27</option>
+              <option value="+55">🇧🇷 +55</option>
+            </select>
+            <input id="fTelefone" type="tel" required placeholder="Telefone / WhatsApp *" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
           </div>
-
-          <!-- Preferências de comunicação -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-2">Como deseja receber comunicações da TF.NC?</label>
-            <div class="flex flex-wrap gap-3">
-              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium cursor-pointer">
-                <input type="checkbox" name="canais" value="E-mail" checked class="accent-amber-600" /> E-mail
-              </label>
-              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium cursor-pointer">
-                <input type="checkbox" name="canais" value="WhatsApp" checked class="accent-amber-600" /> WhatsApp
-              </label>
-              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium cursor-pointer">
-                <input type="checkbox" name="canais" value="SMS" class="accent-amber-600" /> SMS
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">Assunto / Mensagem *</label>
-            <textarea id="fMensagem" name="mensagem" rows="4" required placeholder="Descreva a sua proposta, pedido de cotação ou interesse de parceria..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none"></textarea>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-3 pt-1">
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-navy text-white font-bold text-sm hover:bg-[#133159] transition shadow-md">
-              Registar Contacto
-            </button>
-            <button type="button" onclick="sendViaWhatsApp()" class="w-full py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition shadow-md">
-              Enviar via WhatsApp
-            </button>
+          <textarea id="fMensagem" rows="4" required placeholder="Assunto / Mensagem *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <button type="submit" class="py-3 rounded-xl bg-navy text-white font-bold text-sm">Registar Contacto</button>
+            <button type="button" onclick="sendViaWhatsApp()" class="py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm">Enviar via WhatsApp</button>
           </div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="py-20 bg-white">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-10">
-        <div class="text-gold font-bold text-xs uppercase tracking-widest">Perguntas Frequentes</div>
-        <h2 class="text-3xl font-extrabold text-navy mt-2">Dúvidas Comuns</h2>
-      </div>
-
-      <div class="space-y-3">
-        <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5">
-          <summary class="font-semibold text-navy cursor-pointer list-none flex justify-between items-center">
-            Quais são os 8 produtos FUTURELIFE abordados pela TF.NC?
-            <span class="text-gold font-bold">+</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-            High Energy, Smart Oats, High Energy Shake, Beauti Food Collagen – 28 Day, High Protein, Crunch Granola, Mothers Food e Bran + Flakes.
-          </p>
-        </details>
-
-        <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5">
-          <summary class="font-semibold text-navy cursor-pointer list-none flex justify-between items-center">
-            Qual é o NIF e a localização oficial da empresa?
-            <span class="text-gold font-bold">+</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-            O NIF da TF.NC é <strong>3000163139</strong> e a nossa sede está situada na Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Luanda, Angola.
-          </p>
-        </details>
-
-        <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5">
-          <summary class="font-semibold text-navy cursor-pointer list-none flex justify-between items-center">
-            Como posso falar diretamente com a direção?
-            <span class="text-gold font-bold">+</span>
-          </summary>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-            Pode contactar o Representante Legal / Director Administrativo <strong>Nelson Domingos Cassoma</strong> (+244 925 199 386) ou o Director Técnico <strong>Tomás Mateus Futa</strong> (+244 923 242 939) por chamada ou WhatsApp.
-          </p>
-        </details>
-      </div>
+  <!-- FAQ & Footer -->
+  <section id="faq" class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4 space-y-3">
+      <details class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <summary class="font-semibold text-navy cursor-pointer">Quais são os 8 produtos FUTURELIFE?</summary>
+        <p class="text-sm text-slate-600 mt-2">High Energy, Smart Oats, High Energy Shake, Beauti Food Collagen – 28 Day, High Protein, Crunch Granola, Mothers Food e Bran + Flakes.</p>
+      </details>
     </div>
   </section>
 
-  <!-- Rodapé -->
-  <footer class="bg-navy text-slate-300 pt-14 pb-8 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
-      <div>
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-lg bg-gold flex items-center justify-center font-extrabold text-navy">TF.NC</div>
-          <div class="font-bold text-white text-base">TF.NC, LDA.</div>
-        </div>
-        <p class="text-xs leading-relaxed text-slate-400">
-          TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.<br>
-          NIF: 3000163139<br>
-          Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Luanda, Angola.
-        </p>
-      </div>
-
-      <div class="text-xs space-y-2">
-        <div class="text-white font-bold uppercase tracking-wider mb-3">Contactos Oficiais</div>
-        <div>Geral: <a href="mailto:Tfnccomerciogeralimportacaoexp@gmail.com" class="text-amber-300 hover:underline break-all">Tfnccomerciogeralimportacaoexp@gmail.com</a></div>
-        <div>Nelson Domingos Cassoma (Dir. Admin.): <a href="tel:+244925199386" class="hover:text-gold">+244 925 199 386</a></div>
-        <div>Tomás Mateus Futa (Dir. Técnico): <a href="tel:+244923242939" class="hover:text-gold">+244 923 242 939</a></div>
-      </div>
-
-      <div class="text-xs">
-        <div class="text-white font-bold uppercase tracking-wider mb-3">Navegação Rápida</div>
-        <ul class="space-y-2">
-          <li><a href="#sobre" class="hover:text-gold">Sobre Nós</a></li>
-          <li><a href="#servicos" class="hover:text-gold">Serviços</a></li>
-          <li><a href="#parceiros" class="hover:text-gold">Parceiros</a></li>
-          <li><a href="#conformidade" class="hover:text-gold">Conformidade</a></li>
-          <li><a href="#contactos" class="hover:text-gold">Contactos &amp; Parcerias</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-slate-500">
-      © 2026 TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA. Todos os direitos reservados.
-    </div>
+  <footer class="bg-navy text-slate-400 py-8 text-center text-xs">
+    © 2026 TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA. • NIF: 3000163139
   </footer>
 
-  <!-- Botão Flutuante WhatsApp -->
-  <a href="https://wa.me/244925199386?text=Ol%C3%A1%20TF.NC%2C%20gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"
-     aria-label="Falar no WhatsApp"
-     class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs shadow-xl hover:bg-emerald-700 transition">
-    <span class="text-base">💬</span>
-    <span class="hidden sm:inline">WhatsApp</span>
-  </a>
+  <!-- Modais -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-auto p-6 space-y-4">
+      <div class="flex justify-between items-start gap-4">
+        <div>
+          <div id="readerMeta" class="text-xs font-bold text-amber-700 uppercase"></div>
+          <h3 id="readerTitle" class="text-xl font-extrabold text-navy mt-1"></h3>
+        </div>
+        <button id="closeReader" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold">Fechar</button>
+      </div>
+      <img id="readerImg" src="" alt="" class="w-full h-56 object-cover rounded-xl bg-slate-100" />
+      <div id="readerBody" class="text-sm text-slate-700 whitespace-pre-line"></div>
+    </div>
+  </div>
 
-  <!-- Modal de Confirmação -->
-  <div id="successModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-7 text-center shadow-2xl">
+  <div id="intenModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-extrabold text-navy">INTEN — Localizador de Objetivo</h3>
+        <button id="closeInten" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold">Fechar</button>
+      </div>
+      <input id="intenInput" type="search" placeholder="Ex.: futurelife, importar, notícia, gravar áudio, admin..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm" />
+      <div id="intenResults" class="grid gap-2"></div>
+    </div>
+  </div>
+
+  <div id="successModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-7 text-center">
       <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold mb-4">✓</div>
       <h3 class="text-xl font-bold text-navy">Registo Enviado com Sucesso!</h3>
-      <p class="text-sm text-slate-600 mt-2">
-        Obrigado por entrar em contacto com a <strong>TF.NC</strong>. A nossa direção irá responder pelos canais selecionados.
-      </p>
-      <button onclick="closeModal()" class="mt-6 px-6 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:opacity-90">
-        Fechar
-      </button>
+      <p class="text-sm text-slate-600 mt-2">A direção da <strong>TF.NC</strong> recebeu o registo no painel.</p>
+      <button type="button" onclick="document.getElementById('successModal').classList.add('hidden')" class="mt-6 px-6 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold">Fechar</button>
     </div>
   </div>
 
   <script>
-    // Mobile menu
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
+    const clone = (obj) => JSON.parse(JSON.stringify(obj));
+    const STORAGE_KEY = 'tfnc_site_state_v2';
+    const CATEGORIES = {
+      'Todas': 'Todas as áreas editoriais da TF.NC reunidas num só espaço.',
+      'Notícias': 'Notícias: comunicados e novidades da empresa.',
+      'Comércio Internacional': 'Comércio Internacional: importação e exportação.',
+      'Produtos': 'Produtos: informações sobre FUTURELIFE e outros produtos.',
+      'Parcerias': 'Parcerias: projetos e oportunidades comerciais.',
+      'Artigos': 'Artigos: conteúdos informativos e institucionais.'
+    };
+    const makeCover = (label, c1, c2) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="420" fill="url(#g)"/><text x="40" y="220" fill="#fff" font-family="sans-serif" font-size="40" font-weight="700">${label}</text></svg>`
+    );
+    const DEFAULT_STATE = {
+      posts: [
+        { id: 'p1', title: 'TF-NC reforça presença institucional e comercial', category: 'Notícias', date: '2026-12-01', summary: 'Portal unificado com arquivo, multimédia e painel de atualização.', content: 'A TF-NC consolida a comunicação institucional e comercial em Luanda.', image: makeCover('TF-NC Noticias', '#0b1f3a', '#c9972e') },
+        { id: 'p2', title: 'Corredores logísticos de importação e exportação', category: 'Comércio Internacional', date: '2026-11-18', summary: 'Atualização sobre prazos, documentação e operações transfronteiriças.', content: 'Detalhes operacionais sobre importação e exportação.', image: makeCover('Comercio Internacional', '#0b1f3a', '#0284c7') },
+        { id: 'p3', title: 'Linha FUTURELIFE: 8 produtos em abordagem comercial', category: 'Produtos', date: '2026-11-05', summary: 'High Energy, Smart Oats, High Energy Shake, Collagen e mais.', content: 'Negociação comercial da linha FUTURELIFE, além de BBB e FOZKUDIA.', image: makeCover('FUTURELIFE', '#0f766e', '#c9972e') },
+        { id: 'p4', title: 'Articulação de parcerias com BBB e FOZKUDIA', category: 'Parcerias', date: '2026-10-22', summary: 'Negociações avançadas para cooperação e abastecimento.', content: 'Oportunidades para retalhistas, clínicas e operadores logísticos.', image: makeCover('Parcerias TF-NC', '#1e293b', '#c9972e') },
+        { id: 'p5', title: 'Governança documental em cadeias de abastecimento', category: 'Artigos', date: '2026-10-09', summary: 'Boas práticas de rastreabilidade e continuidade operacional.', content: 'Artigo institucional sobre padronização de processos.', image: makeCover('Artigos TF-NC', '#0b1f3a', '#0d9488') }
+      ],
+      products: [
+        { name: 'FUTURELIFE — 8 SKUs', line: 'Nutrição', desc: 'High Energy, Smart Oats, High Energy Shake, Beauti Food Collagen – 28 Day, High Protein, Crunch Granola, Mothers Food e Bran + Flakes.' },
+        { name: 'BBB', line: 'Parceria Estratégica', desc: 'Negociação avançada para cooperação comercial e abastecimento.' },
+        { name: 'FOZKUDIA', line: 'Parceria Comercial', desc: 'Negociação avançada para operações comerciais e distribuição.' }
+      ],
+      contacts: [{ name: 'Direção Comercial', email: 'Tfnccomerciogeralimportacaoexp@gmail.com', msg: 'Canal principal para cotações e parcerias.' }],
+      media: [],
+      inbox: [],
+      supabase: { url: '', key: '' }
+    };
 
-    // Partner filter
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tfnc_site_state_v1');
+        if (!raw) return clone(DEFAULT_STATE);
+        return { ...clone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch { return clone(DEFAULT_STATE); }
+    }
+    let state = loadState();
+    let _syncTimer = null;
+    function writeLocalState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch { alert('Limite de armazenamento do navegador atingido (ex.: ficheiro multimédia muito grande). Use URL ou exporte JSON.'); }
+    }
+    function saveState() {
+      writeLocalState();
+      if (!state.supabase || !state.supabase.url || !state.supabase.key) return;
+      clearTimeout(_syncTimer);
+      _syncTimer = setTimeout(() => {
+        syncTableToSupabase('posts', state.posts.map(sanitizePostForSupabase));
+        syncTableToSupabase('products', state.products);
+      }, 400);
+    }
+
+    // Menu & Parceiros
+    document.getElementById('menuBtn').onclick = () => document.getElementById('mobileMenu').classList.toggle('hidden');
     function filterPartners(type) {
       document.querySelectorAll('.partner-tab').forEach(btn => {
-        if (btn.dataset.filter === type) {
-          btn.classList.add('bg-navy', 'text-white');
-          btn.classList.remove('text-slate-600');
-        } else {
-          btn.classList.remove('bg-navy', 'text-white');
-          btn.classList.add('text-slate-600');
-        }
+        const active = btn.dataset.filter === type;
+        btn.classList.toggle('bg-navy', active); btn.classList.toggle('text-white', active); btn.classList.toggle('text-slate-600', !active);
       });
-
-      document.querySelectorAll('.partner-card').forEach(card => {
-        if (type === 'all' || card.classList.contains(type)) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
+      document.querySelectorAll('.partner-card').forEach(card => card.classList.toggle('hidden', type !== 'all' && !card.classList.contains(type)));
     }
-
-    // Pré-preencher assunto ao clicar num parceiro
     function prefillInquiry(text) {
       const msg = document.getElementById('fMensagem');
-      if (msg && !msg.value.trim()) {
-        msg.value = `Pedido de informação / negociação: ${text}.`;
-      }
+      if (msg && !msg.value.trim()) msg.value = `Pedido de informação / negociação: ${text}.`;
     }
-
-    // Enviar resumo diretamente via WhatsApp
     function sendViaWhatsApp() {
-      const nome = document.getElementById('fNome').value.trim();
-      const empresa = document.getElementById('fEmpresa').value.trim() || 'Não indicada';
-      const email = document.getElementById('fEmail').value.trim();
-      const tipo = document.getElementById('fTipo').value;
-      const codigo = document.getElementById('countryCode').value;
-      const tel = document.getElementById('fTelefone').value.trim();
-      const msg = document.getElementById('fMensagem').value.trim();
-      const canais = Array.from(document.querySelectorAll('input[name="canais"]:checked'))
-        .map(el => el.value).join(', ') || 'Não especificado';
-
-      if (!nome || !email || !tel || !msg) {
-        alert('Por favor, preencha os campos obrigatórios (*): Nome, E-mail, Telefone e Mensagem.');
-        return;
-      }
-
-      const texto = `Olá TF.NC, segue novo registo de contacto:%0A` +
-        `*Nome:* ${encodeURIComponent(nome)}%0A` +
-        `*Empresa:* ${encodeURIComponent(empresa)}%0A` +
-        `*Tipo:* ${encodeURIComponent(tipo)}%0A` +
-        `*E-mail:* ${encodeURIComponent(email)}%0A` +
-        `*Telefone:* ${encodeURIComponent(codigo + ' ' + tel)}%0A` +
-        `*Preferência de contacto:* ${encodeURIComponent(canais)}%0A` +
-        `*Mensagem:* ${encodeURIComponent(msg)}`;
-
+      const nome = fNome.value.trim(), email = fEmail.value.trim(), tel = fTelefone.value.trim(), msg = fMensagem.value.trim();
+      if (!nome || !email || !tel || !msg) return alert('Preencha Nome, E-mail, Telefone e Mensagem.');
+      const texto = `Olá TF.NC, novo contacto:%0A*Nome:* ${encodeURIComponent(nome)}%0A*E-mail:* ${encodeURIComponent(email)}%0A*Tel:* ${encodeURIComponent(countryCode.value + ' ' + tel)}%0A*Msg:* ${encodeURIComponent(msg)}`;
       window.open(`https://wa.me/244925199386?text=${texto}`, '_blank', 'noopener');
     }
 
-    // Form submit
-    const form = document.getElementById('contactForm');
-    const modal = document.getElementById('successModal');
-    form.addEventListener('submit', (e) => {
+    // Notícias
+    let activeCat = 'Todas', viewMode = 'grid';
+    function renderCategories() {
+      catBar.innerHTML = '';
+      Object.keys(CATEGORIES).forEach(cat => {
+        const count = cat === 'Todas' ? state.posts.length : state.posts.filter(p => p.category === cat).length;
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'chip' + (cat === activeCat ? ' active' : '');
+        btn.textContent = `${cat} (${count})`;
+        btn.onmouseenter = () => { catDesc.textContent = CATEGORIES[cat]; };
+        btn.onclick = () => { activeCat = cat; catDesc.textContent = CATEGORIES[cat]; renderCategories(); renderPosts(); };
+        catBar.appendChild(btn);
+      });
+      catDesc.textContent = CATEGORIES[activeCat];
+    }
+    function renderPosts() {
+      const q = searchInput.value.trim().toLowerCase(), sort = sortSelect.value;
+      let list = state.posts.filter(p => (activeCat === 'Todas' || p.category === activeCat) && (!q || `${p.title} ${p.summary} ${p.content} ${p.category}`.toLowerCase().includes(q)));
+      if (sort === 'newest') list.sort((a, b) => b.date.localeCompare(a.date));
+      if (sort === 'oldest') list.sort((a, b) => a.date.localeCompare(b.date));
+      if (sort === 'title') list.sort((a, b) => a.title.localeCompare(b.title, 'pt'));
+      if (!list.length) { postsContainer.innerHTML = '<p class="text-sm text-slate-500">Nenhuma publicação encontrada.</p>'; return; }
+      if (viewMode === 'grid') {
+        postsContainer.innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">${list.map(p => `
+          <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+            <img src="${p.image || makeCover(p.category, '#0b1f3a', '#c9972e')}" alt="${p.title}" class="w-full h-44 object-cover bg-slate-100" />
+            <div class="p-5 flex-1 flex flex-col gap-2">
+              <div class="flex justify-between text-xs text-slate-500"><span class="font-bold text-navy">${p.category}</span><span>${p.date}</span></div>
+              <h3 class="font-bold text-navy text-base">${p.title}</h3>
+              <p class="text-xs text-slate-600 flex-1">${p.summary}</p>
+              <button type="button" onclick="openReader('${p.id}')" class="mt-2 px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-navy">Ler artigo</button>
+            </div>
+          </article>`).join('')}</div>`;
+      } else {
+        const groups = {};
+        list.forEach(p => { const ym = (p.date || '2026-01').slice(0, 7); (groups[ym] = groups[ym] || []).push(p); });
+        postsContainer.innerHTML = Object.keys(groups).sort().reverse().map(ym => `
+          <div class="mb-5"><h3 class="font-bold text-navy mb-2">Arquivo ${ym}</h3><div class="space-y-2">${groups[ym].map(p => `
+            <div class="flex flex-wrap justify-between items-center gap-2 bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm">
+              <div><strong>${p.title}</strong> <span class="text-xs text-slate-500">(${p.category} · ${p.date})</span></div>
+              <button type="button" onclick="openReader('${p.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">Abrir</button>
+            </div>`).join('')}</div></div>`).join('');
+      }
+    }
+    window.openReader = (id) => {
+      const p = state.posts.find(x => x.id === id); if (!p) return;
+      readerTitle.textContent = p.title; readerMeta.textContent = `${p.category} · ${p.date}`;
+      readerImg.src = p.image || makeCover(p.category, '#0b1f3a', '#c9972e'); readerBody.textContent = p.content;
+      readerModal.classList.remove('hidden');
+    };
+    closeReader.onclick = () => readerModal.classList.add('hidden');
+
+    // Multimédia + Embed YouTube/Vimeo
+    const toDataUrl = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+    const toEmbedUrl = (url) => {
+      const yt = url.match(/(?:youtu\.be\/|v=)([\w-]+)/);
+      if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+      const vm = url.match(/vimeo\.com\/(\d+)/);
+      if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+      return '';
+    };
+    function renderMedia() {
+      mediaList.innerHTML = state.media.map((m, i) => `
+        <div class="flex flex-wrap justify-between items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+          <div><strong>${m.title}</strong> <span class="text-slate-500">(${m.type})</span></div>
+          <div class="flex gap-1.5">
+            <button type="button" onclick="playMedia(${i})" class="px-2.5 py-1 rounded bg-slate-100 font-semibold">Reproduzir</button>
+            <button type="button" onclick="delMedia(${i})" class="px-2.5 py-1 rounded bg-red-600 text-white font-semibold">×</button>
+          </div>
+        </div>`).join('') || '<div class="text-xs text-slate-500">Sem itens publicados.</div>';
+    }
+    window.playMedia = (i) => {
+      const m = state.media[i]; if (!m) return;
+      embedWrap.classList.add('hidden'); embedFrame.src = '';
+      if (m.type === 'video') {
+        const emb = toEmbedUrl(m.src);
+        if (emb) { embedFrame.src = emb; embedWrap.classList.remove('hidden'); }
+        else { mainVideo.src = m.src; mainVideo.play().catch(()=>{}); }
+      }
+      if (m.type === 'audio') { mainAudio.src = m.src; mainAudio.play().catch(()=>{}); }
+      if (m.type === 'image') { readerTitle.textContent = m.title; readerMeta.textContent = 'Imagem Multimédia'; readerImg.src = m.src; readerBody.textContent = ''; readerModal.classList.remove('hidden'); }
+    };
+    window.delMedia = (i) => { state.media.splice(i, 1); saveState(); renderMedia(); };
+    btnAddMedia.onclick = async () => {
+      const title = mediaTitle.value.trim() || 'Conteúdo Multimédia', type = mediaType.value;
+      const file = mediaFile.files[0], url = mediaUrl.value.trim();
+      const src = file ? await toDataUrl(file) : url;
+      if (!src) return alert('Indique um URL ou anexe um ficheiro.');
+      state.media.unshift({ title, type, src }); saveState(); renderMedia(); playMedia(0);
+    };
+
+    let recorder, chunks = [];
+    btnRecStart.onclick = async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        chunks = []; recorder = new MediaRecorder(stream);
+        recorder.ondataavailable = e => chunks.push(e.data);
+        recorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          const src = await toDataUrl(new Blob(chunks, { type: 'audio/webm' }));
+          state.inbox.unshift({ name: `gravacao-${Date.now()}.webm`, type: 'audio/webm', src });
+          saveState(); renderInbox(); recStatus.textContent = 'Guardado na caixa';
+        };
+        recorder.start(); btnRecStart.disabled = true; btnRecStop.disabled = false; recStatus.textContent = 'A gravar...';
+      } catch { alert('Microfone indisponível ou sem permissão.'); }
+    };
+    btnRecStop.onclick = () => { if (recorder && recorder.state !== 'inactive') recorder.stop(); btnRecStart.disabled = false; btnRecStop.disabled = true; };
+
+    inboxUpload.onchange = async (e) => {
+      for (const file of e.target.files) {
+        state.inbox.unshift({ name: file.name, type: file.type || 'ficheiro', src: await toDataUrl(file) });
+      }
+      saveState(); renderInbox();
+    };
+    function renderInbox() {
+      inboxList.innerHTML = state.inbox.map((f, i) => `
+        <div class="flex flex-wrap justify-between items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
+          <div><strong>${f.name}</strong> <span class="text-slate-500">(${f.type})</span></div>
+          <div class="flex gap-1.5">
+            <a href="${f.src}" download="${f.name}" class="px-2.5 py-1 rounded bg-slate-100 font-semibold">Transferir</a>
+            <button type="button" onclick="delInbox(${i})" class="px-2.5 py-1 rounded bg-red-600 text-white font-semibold">×</button>
+          </div>
+        </div>`).join('') || '<div class="text-xs text-slate-500">Caixa vazia.</div>';
+    }
+    window.delInbox = (i) => { state.inbox.splice(i, 1); saveState(); renderInbox(); };
+
+    // Admin & Supabase REST
+    function renderAdmin() {
+      adminPostsBody.innerHTML = state.posts.map(p => `
+        <tr class="border-b border-slate-200">
+          <td class="py-2">${p.title}</td><td class="py-2">${p.category}</td><td class="py-2">${p.date}</td>
+          <td class="py-2 flex gap-1.5">
+            <button type="button" onclick="editPost('${p.id}')" class="px-2.5 py-1 rounded border border-slate-300 text-xs font-semibold">Editar</button>
+            <button type="button" onclick="dupPost('${p.id}')" class="px-2.5 py-1 rounded bg-slate-200 text-xs font-semibold">Duplicar</button>
+            <button type="button" onclick="delPost('${p.id}')" class="px-2.5 py-1 rounded bg-red-600 text-white text-xs font-semibold">Apagar</button>
+          </td>
+        </tr>`).join('');
+      adminProductsBody.innerHTML = state.products.map(pr => `<tr class="border-b border-slate-200"><td class="py-2 font-semibold">${pr.name}</td><td class="py-2">${pr.line}</td><td class="py-2">${pr.desc}</td></tr>`).join('');
+      adminContactsBody.innerHTML = state.contacts.map(c => `<tr class="border-b border-slate-200"><td class="py-2 font-semibold">${c.name}</td><td class="py-2">${c.email}</td><td class="py-2">${c.msg}</td></tr>`).join('');
+      sbUrl.value = state.supabase.url || ''; sbKey.value = state.supabase.key || '';
+      syncBadge.textContent = state.supabase.url ? 'Modo: Supabase + Local' : 'Modo: LocalStorage';
+    }
+
+    postForm.onsubmit = async (e) => {
       e.preventDefault();
-      modal.classList.remove('hidden');
-      form.reset();
+      const id = postId.value || 'p' + Date.now();
+      const existing = state.posts.find(p => p.id === id);
+      const file = postImage.files[0];
+      const image = file ? await toDataUrl(file) : (existing?.image || makeCover(postCategory.value, '#0b1f3a', '#c9972e'));
+      const item = { id, title: postTitle.value.trim(), category: postCategory.value, date: postDate.value, summary: postSummary.value.trim(), content: postContent.value.trim(), image };
+      state.posts = existing ? state.posts.map(p => p.id === id ? item : p) : [item, ...state.posts];
+      saveState(); renderCategories(); renderPosts(); renderAdmin(); e.target.reset(); postId.value = '';
+    };
+    window.editPost = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; postId.value = p.id; postTitle.value = p.title; postCategory.value = p.category; postDate.value = p.date; postSummary.value = p.summary; postContent.value = p.content; location.hash = '#admin'; };
+    window.dupPost = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; state.posts.unshift({ ...clone(p), id: 'p' + Date.now(), title: p.title + ' (Cópia)' }); saveState(); renderCategories(); renderPosts(); renderAdmin(); };
+    window.delPost = (id) => { state.posts = state.posts.filter(p => p.id !== id); saveState(); renderCategories(); renderPosts(); renderAdmin(); };
+    btnResetPostForm.onclick = () => { postForm.reset(); postId.value = ''; };
+
+    productForm.onsubmit = e => { e.preventDefault(); state.products.unshift({ name: prodName.value.trim(), line: prodLine.value.trim(), desc: prodDesc.value.trim() }); saveState(); renderAdmin(); e.target.reset(); };
+    adminContactForm.onsubmit = e => {
+      e.preventDefault();
+      const item = { name: contName.value.trim(), email: contEmail.value.trim(), msg: contMsg.value.trim() };
+      state.contacts.unshift(item);
+      writeLocalState(); renderAdmin(); e.target.reset();
+      syncTableToSupabase('contacts', [item]);
+    };
+    contactForm.onsubmit = e => {
+      e.preventDefault();
+      const item = { name: fNome.value.trim(), email: fEmail.value.trim(), msg: `${fTipo.value} — ${fMensagem.value.trim()}` };
+      state.contacts.unshift(item);
+      writeLocalState(); renderAdmin(); successModal.classList.remove('hidden'); e.target.reset();
+      syncTableToSupabase('contacts', [item]);
+    };
+
+    document.querySelectorAll('#adminTabs .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#adminTabs .chip').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+        ['tabPosts', 'tabProducts', 'tabContacts', 'tabSupabase'].forEach(t => document.getElementById(t).classList.toggle('hidden', t !== btn.dataset.tab));
+      };
     });
 
-    function closeModal() {
-      modal.classList.add('hidden');
+    const MAX_SUPABASE_IMAGE_LEN = 120000;
+    function sanitizePostForSupabase(post) {
+      return {
+        id: post.id,
+        title: post.title,
+        category: post.category,
+        date: post.date,
+        summary: post.summary || '',
+        content: post.content || '',
+        image: (post.image && post.image.length <= MAX_SUPABASE_IMAGE_LEN) ? post.image : ''
+      };
     }
+
+    async function sbRequest(table, method = 'GET', body = null) {
+      const { url, key } = state.supabase;
+      const res = await fetch(`${url.replace(/\/$/, '')}/rest/v1/${table}`, {
+        method,
+        headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' },
+        body: body ? JSON.stringify(body) : null
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return method === 'GET' ? res.json() : true;
+    }
+
+    async function syncTableToSupabase(table, rows) {
+      const { url, key } = state.supabase || {};
+      if (!url || !key || !Array.isArray(rows) || !rows.length) return;
+      try {
+        await sbRequest(table, 'POST', rows);
+      } catch (err) {
+        sbStatus.textContent = `Guardado localmente; falha ao enviar ${table}: ${err.message}`;
+      }
+    }
+
+    async function pullFromSupabase() {
+      const { url, key } = state.supabase || {};
+      if (!url || !key) return false;
+      try {
+        const [posts, products, contacts] = await Promise.all([
+          sbRequest('posts?select=*&order=date.desc'),
+          sbRequest('products?select=*&order=created_at.desc'),
+          sbRequest('contacts?select=*&order=created_at.desc')
+        ]);
+        if (Array.isArray(posts) && posts.length) {
+          const localById = new Map((state.posts || []).map(p => [p.id, p]));
+          state.posts = posts.map(remote => ({ ...remote, image: remote.image || (localById.get(remote.id)?.image || '') }));
+        }
+        if (Array.isArray(products) && products.length) {
+          state.products = products.map(({ name, line, desc }) => ({ name, line, desc }));
+        }
+        if (Array.isArray(contacts) && contacts.length) {
+          state.contacts = contacts.map(({ name, email, msg }) => ({ name, email, msg }));
+        }
+        writeLocalState();
+        renderAll();
+        sbStatus.textContent = 'Sincronizado com Supabase (leitura automática ativa).';
+        return true;
+      } catch (err) {
+        sbStatus.textContent = `Modo offline/LocalStorage ativo (${err.message}).`;
+        return false;
+      }
+    }
+
+    btnSaveSb.onclick = async () => {
+      state.supabase = { url: sbUrl.value.trim(), key: sbKey.value.trim() }; writeLocalState(); renderAdmin();
+      if (!state.supabase.url || !state.supabase.key) { sbStatus.textContent = 'Modo ativo: LocalStorage.'; return; }
+      try { await sbRequest('posts?limit=1'); sbStatus.textContent = 'Ligação Supabase OK.'; }
+      catch (err) { sbStatus.textContent = `Falha na ligação (${err.message}). Fallback LocalStorage ativo.`; }
+    };
+    btnPushSb.onclick = async () => {
+      if (!state.supabase.url || !state.supabase.key) return alert('Configure URL e Anon Key primeiro.');
+      try {
+        await sbRequest('posts', 'POST', state.posts.map(sanitizePostForSupabase));
+        await sbRequest('products', 'POST', state.products);
+        await sbRequest('contacts', 'POST', state.contacts);
+        sbStatus.textContent = 'Sincronização concluída com Supabase.';
+      } catch (err) { sbStatus.textContent = `Erro ao sincronizar: ${err.message}`; }
+    };
+
+    btnExportJson.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'tfnc-backup.json'; a.click(); };
+    btnResetSeed.onclick = () => { if (confirm('Repor conteúdos iniciais da TF-NC?')) { state = clone(DEFAULT_STATE); saveState(); renderAll(); } };
+    importJsonFile.onchange = async e => { const f = e.target.files[0]; if (!f) return; state = { ...clone(DEFAULT_STATE), ...JSON.parse(await f.text()) }; saveState(); renderAll(); };
+
+    // INTEN + atalhos
+    const INTEN_TARGETS = [
+      { label: 'Parceiros & FUTURELIFE (8 produtos)', keys: ['futurelife', 'bbb', 'fozkudia', 'parceiro'], action: () => { location.hash = '#parceiros'; } },
+      { label: 'Notícias e Comunicados', keys: ['noticia', 'novidade', 'comunicado'], action: () => { activeCat = 'Notícias'; renderCategories(); renderPosts(); location.hash = '#noticias'; } },
+      { label: 'Comércio Internacional', keys: ['import', 'export', 'comercio'], action: () => { activeCat = 'Comércio Internacional'; renderCategories(); renderPosts(); location.hash = '#noticias'; } },
+      { label: 'Centro Multimédia (Vídeo, Áudio, Gravar)', keys: ['video', 'audio', 'gravar', 'foto', 'multimidia'], action: () => { location.hash = '#multimidia'; } },
+      { label: 'Painel de Administração & Supabase', keys: ['admin', 'criar', 'editar', 'supabase', 'backup'], action: () => { location.hash = '#admin'; } },
+      { label: 'Contactos & WhatsApp', keys: ['contacto', 'whatsapp', 'email'], action: () => { location.hash = '#contactos'; } }
+    ];
+    function renderInten() {
+      const q = intenInput.value.trim().toLowerCase();
+      const matches = INTEN_TARGETS.filter(t => !q || t.label.toLowerCase().includes(q) || t.keys.some(k => k.includes(q)));
+      intenResults.innerHTML = matches.map((m, idx) => `<button type="button" data-idx="${idx}" class="w-full flex justify-between items-center px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-navy text-sm font-semibold text-navy"><span>${m.label}</span><span>→</span></button>`).join('') || '<div class="text-xs text-slate-500">Sem correspondência.</div>';
+      intenResults.querySelectorAll('button').forEach(b => { b.onclick = () => { matches[+b.dataset.idx].action(); intenModal.classList.add('hidden'); }; });
+    }
+    btnInten.onclick = () => { intenModal.classList.remove('hidden'); renderInten(); intenInput.focus(); };
+    closeInten.onclick = () => intenModal.classList.add('hidden');
+    intenInput.oninput = renderInten;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) { e.preventDefault(); btnInten.click(); }
+      if (e.key === 'Escape') { readerModal.classList.add('hidden'); intenModal.classList.add('hidden'); successModal.classList.add('hidden'); }
+    });
+
+    searchInput.oninput = renderPosts; sortSelect.onchange = renderPosts;
+    viewGrid.onclick = () => { viewMode = 'grid'; viewGrid.classList.add('active'); viewArchive.classList.remove('active'); renderPosts(); };
+    viewArchive.onclick = () => { viewMode = 'archive'; viewArchive.classList.add('active'); viewGrid.classList.remove('active'); renderPosts(); };
+
+    function renderAll() { renderCategories(); renderPosts(); renderMedia(); renderInbox(); renderAdmin(); }
+    renderAll();
+    pullFromSupabase();
   </script>
 </body>
 </html>
