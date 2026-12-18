@@ -18,30 +18,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+    :focus-visible { outline: 2px solid #c9972e; outline-offset: 2px; }
     .bg-navy { background-color: #0b1f3a; }
     .text-navy { color: #0b1f3a; }
     .bg-gold { background-color: #c9972e; }
     .text-gold { color: #c9972e; }
     .hover\:bg-gold-dark:hover { background-color: #b08222; }
-    .chip { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0b1f3a; padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .chip { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0b1f3a; padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all .15s ease; }
     .chip.active { background: #0b1f3a; color: #ffffff; border-color: #0b1f3a; }
     .tree { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; background: #0b1f3a; color: #e2e8f0; padding: 14px; border-radius: 12px; white-space: pre-wrap; }
+    .sql-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #0b1f3a; color: #e2e8f0; padding: 14px; border-radius: 12px; white-space: pre-wrap; overflow-x: auto; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Toast / Notificação discreta -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-[70] max-w-sm px-4 py-3 rounded-xl bg-navy text-white text-xs font-semibold shadow-2xl border border-gold/40"></div>
 
   <!-- Header minimalista: apenas os três traços no topo esquerdo -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 shrink-0">
-        <button id="menuBtn" type="button" class="p-2 rounded-lg hover:bg-white/10 focus:outline-none" aria-label="Abrir menu">
+        <button id="menuBtn" type="button" class="p-2 rounded-lg hover:bg-white/10 focus:outline-none" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
       </div>
 
-      <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-200">
+      <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-200" aria-label="Navegação principal">
         <a href="#sobre" class="hover:text-gold transition">Sobre</a>
         <a href="#servicos" class="hover:text-gold transition">Serviços</a>
         <a href="#parceiros" class="hover:text-gold transition">Parceiros</a>
@@ -85,7 +90,6 @@
           Solidez Institucional em <span class="text-gold">Comércio Geral</span>, Importação &amp; Exportação
         </h1>
 
-        <!-- Ilustração vetorial arquitetónica institucional em azul-marinho / cobalto -->
         <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#091930] shadow-xl">
           <svg viewBox="0 0 800 240" class="w-full h-auto block" role="img" aria-label="Arquitetura institucional em azul cobalto">
             <defs>
@@ -380,7 +384,7 @@
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
           <h3 class="font-bold text-navy text-lg">Reprodutor de Vídeo &amp; Áudio</h3>
           <div id="embedWrap" class="hidden aspect-video w-full rounded-xl overflow-hidden bg-black">
-            <iframe id="embedFrame" class="w-full h-full" allowfullscreen></iframe>
+            <iframe id="embedFrame" class="w-full h-full" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
           <video id="mainVideo" controls playsinline class="w-full rounded-xl bg-black max-h-64"></video>
           <audio id="mainAudio" controls class="w-full"></audio>
@@ -392,7 +396,7 @@
               <option value="audio">Áudio (MP3/WAV/OGG ou URL)</option>
               <option value="image">Imagem / Fotografia</option>
             </select>
-            <input id="mediaUrl" placeholder="URL direto ou link YouTube/Vimeo" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
+            <input id="mediaUrl" placeholder="URL https:// ou link YouTube/Vimeo" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" />
             <input id="mediaFile" type="file" accept="video/*,audio/*,image/*" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
           </div>
           <button id="btnAddMedia" type="button" class="px-5 py-2.5 rounded-xl bg-navy text-white font-bold text-sm hover:opacity-95">
@@ -409,7 +413,7 @@
             <span id="recStatus" class="text-xs text-slate-600 font-medium">Pronto</span>
           </div>
           <div>
-            <label for="inboxUpload" class="block text-xs font-semibold text-slate-700 mb-1.5">Receber / Enviar (fotos, imagens, áudio e vídeo):</label>
+            <label for="inboxUpload" class="block text-xs font-semibold text-slate-700 mb-1.5">Receber / Enviar (fotos, imagens, áudio e vídeo — até 2 MB por ficheiro):</label>
             <input id="inboxUpload" type="file" multiple accept="image/*,audio/*,video/*" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
           </div>
           <div id="inboxList" class="space-y-2"></div>
@@ -526,6 +530,52 @@
           <button id="btnPushSb" type="button" class="px-5 py-2.5 rounded-xl bg-gold text-navy font-bold text-sm">Sincronizar para Supabase</button>
         </div>
         <p id="sbStatus" class="text-xs text-slate-600">Modo ativo: LocalStorage.</p>
+
+        <details class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+          <summary class="font-semibold text-navy cursor-pointer text-sm">SQL das tabelas Supabase (posts, products, contacts + RLS)</summary>
+          <div class="flex justify-end">
+            <button id="btnCopySql" type="button" class="px-3.5 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold">Copiar SQL</button>
+          </div>
+          <pre id="supabaseSqlCode" class="sql-box">create table if not exists public.posts (
+  id text primary key,
+  title text not null,
+  category text not null,
+  date text not null,
+  summary text not null default '',
+  content text not null default '',
+  image text not null default '',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.products (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  line text not null,
+  desc text not null default '',
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.contacts (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  email text not null,
+  msg text not null default '',
+  created_at timestamptz not null default now()
+);
+
+alter table public.posts enable row level security;
+alter table public.products enable row level security;
+alter table public.contacts enable row level security;
+
+create policy "public_read_posts" on public.posts for select using (true);
+create policy "public_write_posts" on public.posts for insert with check (true);
+create policy "public_update_posts" on public.posts for update using (true);
+
+create policy "public_read_products" on public.products for select using (true);
+create policy "public_write_products" on public.products for insert with check (true);
+
+create policy "public_write_contacts" on public.contacts for insert with check (true);</pre>
+        </details>
       </div>
     </div>
   </section>
@@ -589,7 +639,7 @@
   </footer>
 
   <!-- Modais -->
-  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-auto p-6 space-y-4">
       <div class="flex justify-between items-start gap-4">
         <div>
@@ -603,7 +653,7 @@
     </div>
   </div>
 
-  <div id="successModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div id="successModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl max-w-md w-full p-7 text-center">
       <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold mb-4">✓</div>
       <h3 class="text-xl font-bold text-navy">Registo Enviado com Sucesso!</h3>
@@ -615,6 +665,8 @@
   <script>
     const clone = (obj) => JSON.parse(JSON.stringify(obj));
     const STORAGE_KEY = 'tfnc_site_state_v2';
+    const MAX_FILE_BYTES = 2 * 1024 * 1024;
+    const MAX_SUPABASE_IMAGE_LEN = 120000;
     const CATEGORIES = {
       'Todas': 'Todas as áreas editoriais reunidas num só espaço.',
       'Notícias': 'Notícias: comunicados e novidades da empresa.',
@@ -623,9 +675,28 @@
       'Parcerias': 'Parcerias: projetos e oportunidades comerciais.',
       'Artigos': 'Artigos: conteúdos informativos e institucionais.'
     };
+
+    const escapeHtml = (v = '') => String(v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    const isSafeMediaSrc = (src = '') => /^(https?:\/\/|data:(image|audio|video)\/)/i.test(src.trim());
+
+    let _toastTimer = null;
+    function notify(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
     const makeCover = (label, c1, c2) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="420" fill="url(#g)"/><text x="40" y="220" fill="#fff" font-family="sans-serif" font-size="40" font-weight="700">${label}</text></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="420" fill="url(#g)"/><text x="40" y="220" fill="#fff" font-family="sans-serif" font-size="40" font-weight="700">${escapeHtml(label)}</text></svg>`
     );
+
     const DEFAULT_STATE = {
       posts: [
         { id: 'p1', title: 'Reforço da presença institucional e comercial', category: 'Notícias', date: '2026-12-01', summary: 'Portal unificado com arquivo, multimédia e painel de atualização.', content: 'Consolidação da comunicação institucional e comercial em Luanda.', image: makeCover('Noticias', '#0b1f3a', '#c9972e') },
@@ -649,30 +720,46 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tfnc_site_state_v1');
         if (!raw) return clone(DEFAULT_STATE);
-        return { ...clone(DEFAULT_STATE), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        return {
+          ...clone(DEFAULT_STATE),
+          ...parsed,
+          supabase: { ...DEFAULT_STATE.supabase, ...(parsed?.supabase || {}) }
+        };
       } catch { return clone(DEFAULT_STATE); }
     }
+
     let state = loadState();
     let _syncTimer = null;
+
     function writeLocalState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-      catch { alert('Limite de armazenamento do navegador atingido. Use URL ou exporte JSON.'); }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch {
+        notify('Limite do navegador atingido. Exporte JSON ou use URLs.');
+        return false;
+      }
     }
+
     function saveState() {
       writeLocalState();
-      if (!state.supabase || !state.supabase.url || !state.supabase.key) return;
+      if (!state.supabase?.url || !state.supabase?.key) return;
       clearTimeout(_syncTimer);
       _syncTimer = setTimeout(() => {
         syncTableToSupabase('posts', state.posts.map(sanitizePostForSupabase));
         syncTableToSupabase('products', state.products);
-      }, 400);
+      }, 450);
     }
 
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileSearch = document.getElementById('mobileSearch');
-    document.getElementById('menuBtn').onclick = () => {
-      mobileMenu.classList.toggle('hidden');
-      if (!mobileMenu.classList.contains('hidden') && mobileSearch) mobileSearch.focus();
+    const menuBtn = document.getElementById('menuBtn');
+
+    menuBtn.onclick = () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      if (!isHidden && mobileSearch) mobileSearch.focus();
     };
     mobileSearch.oninput = () => {
       const q = mobileSearch.value.trim().toLowerCase();
@@ -690,11 +777,15 @@
           e.preventDefault();
           location.hash = firstVisible.getAttribute('href');
           mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
         }
       }
     };
     document.querySelectorAll('#mobileNavLinks .mobile-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
     });
 
     function filterPartners(type) {
@@ -723,44 +814,55 @@
       });
       catDesc.textContent = CATEGORIES[activeCat];
     }
+
     function renderPosts() {
       const q = searchInput.value.trim().toLowerCase(), sort = sortSelect.value;
       let list = state.posts.filter(p => (activeCat === 'Todas' || p.category === activeCat) && (!q || `${p.title} ${p.summary} ${p.content} ${p.category}`.toLowerCase().includes(q)));
-      if (sort === 'newest') list.sort((a, b) => b.date.localeCompare(a.date));
-      if (sort === 'oldest') list.sort((a, b) => a.date.localeCompare(b.date));
-      if (sort === 'title') list.sort((a, b) => a.title.localeCompare(b.title, 'pt'));
+      if (sort === 'newest') list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (sort === 'oldest') list.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      if (sort === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'pt'));
       if (!list.length) { postsContainer.innerHTML = '<p class="text-sm text-slate-500">Nenhuma publicação encontrada.</p>'; return; }
       if (viewMode === 'grid') {
-        postsContainer.innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">${list.map(p => `
+        postsContainer.innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">${list.map(p => {
+          const img = isSafeMediaSrc(p.image) ? p.image : makeCover(p.category, '#0b1f3a', '#c9972e');
+          return `
           <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
-            <img src="${p.image || makeCover(p.category, '#0b1f3a', '#c9972e')}" alt="${p.title}" class="w-full h-44 object-cover bg-slate-100" />
+            <img src="${escapeHtml(img)}" alt="${escapeHtml(p.title)}" class="w-full h-44 object-cover bg-slate-100" />
             <div class="p-5 flex-1 flex flex-col gap-2">
-              <div class="flex justify-between text-xs text-slate-500"><span class="font-bold text-navy">${p.category}</span><span>${p.date}</span></div>
-              <h3 class="font-bold text-navy text-base">${p.title}</h3>
-              <p class="text-xs text-slate-600 flex-1">${p.summary}</p>
-              <button type="button" onclick="openReader('${p.id}')" class="mt-2 px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-navy">Ler artigo</button>
+              <div class="flex justify-between text-xs text-slate-500"><span class="font-bold text-navy">${escapeHtml(p.category)}</span><span>${escapeHtml(p.date)}</span></div>
+              <h3 class="font-bold text-navy text-base">${escapeHtml(p.title)}</h3>
+              <p class="text-xs text-slate-600 flex-1">${escapeHtml(p.summary)}</p>
+              <button type="button" onclick="openReader('${escapeHtml(p.id)}')" class="mt-2 px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-navy hover:bg-slate-50">Ler artigo</button>
             </div>
-          </article>`).join('')}</div>`;
+          </article>`;
+        }).join('')}</div>`;
       } else {
         const groups = {};
         list.forEach(p => { const ym = (p.date || '2026-01').slice(0, 7); (groups[ym] = groups[ym] || []).push(p); });
         postsContainer.innerHTML = Object.keys(groups).sort().reverse().map(ym => `
-          <div class="mb-5"><h3 class="font-bold text-navy mb-2">Arquivo ${ym}</h3><div class="space-y-2">${groups[ym].map(p => `
+          <div class="mb-5"><h3 class="font-bold text-navy mb-2">Arquivo ${escapeHtml(ym)}</h3><div class="space-y-2">${groups[ym].map(p => `
             <div class="flex flex-wrap justify-between items-center gap-2 bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm">
-              <div><strong>${p.title}</strong> <span class="text-xs text-slate-500">(${p.category} · ${p.date})</span></div>
-              <button type="button" onclick="openReader('${p.id}')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">Abrir</button>
+              <div><strong>${escapeHtml(p.title)}</strong> <span class="text-xs text-slate-500">(${escapeHtml(p.category)} · ${escapeHtml(p.date)})</span></div>
+              <button type="button" onclick="openReader('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold">Abrir</button>
             </div>`).join('')}</div></div>`).join('');
       }
     }
+
     window.openReader = (id) => {
       const p = state.posts.find(x => x.id === id); if (!p) return;
-      readerTitle.textContent = p.title; readerMeta.textContent = `${p.category} · ${p.date}`;
-      readerImg.src = p.image || makeCover(p.category, '#0b1f3a', '#c9972e'); readerBody.textContent = p.content;
+      readerTitle.textContent = p.title;
+      readerMeta.textContent = `${p.category} · ${p.date}`;
+      readerImg.src = isSafeMediaSrc(p.image) ? p.image : makeCover(p.category, '#0b1f3a', '#c9972e');
+      readerImg.alt = p.title;
+      readerBody.textContent = p.content;
       readerModal.classList.remove('hidden');
     };
     closeReader.onclick = () => readerModal.classList.add('hidden');
 
-    const toDataUrl = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+    const toDataUrl = file => new Promise((res, rej) => {
+      if (file.size > MAX_FILE_BYTES) return rej(new Error('Ficheiro acima de 2 MB.'));
+      const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file);
+    });
     const toEmbedUrl = (url) => {
       const yt = url.match(/(?:youtu\.be\/|v=)([\w-]+)/);
       if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
@@ -771,7 +873,7 @@
     function renderMedia() {
       mediaList.innerHTML = state.media.map((m, i) => `
         <div class="flex flex-wrap justify-between items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
-          <div><strong>${m.title}</strong> <span class="text-slate-500">(${m.type})</span></div>
+          <div><strong>${escapeHtml(m.title)}</strong> <span class="text-slate-500">(${escapeHtml(m.type)})</span></div>
           <div class="flex gap-1.5">
             <button type="button" onclick="playMedia(${i})" class="px-2.5 py-1 rounded bg-slate-100 font-semibold">Reproduzir</button>
             <button type="button" onclick="delMedia(${i})" class="px-2.5 py-1 rounded bg-red-600 text-white font-semibold">×</button>
@@ -779,7 +881,7 @@
         </div>`).join('') || '<div class="text-xs text-slate-500">Sem itens publicados.</div>';
     }
     window.playMedia = (i) => {
-      const m = state.media[i]; if (!m) return;
+      const m = state.media[i]; if (!m || !isSafeMediaSrc(m.src)) return notify('URL multimédia inválido.');
       embedWrap.classList.add('hidden'); embedFrame.src = '';
       if (m.type === 'video') {
         const emb = toEmbedUrl(m.src);
@@ -787,15 +889,17 @@
         else { mainVideo.src = m.src; mainVideo.play().catch(()=>{}); }
       }
       if (m.type === 'audio') { mainAudio.src = m.src; mainAudio.play().catch(()=>{}); }
-      if (m.type === 'image') { readerTitle.textContent = m.title; readerMeta.textContent = 'Imagem Multimédia'; readerImg.src = m.src; readerBody.textContent = ''; readerModal.classList.remove('hidden'); }
+      if (m.type === 'image') { readerTitle.textContent = m.title; readerMeta.textContent = 'Imagem Multimédia'; readerImg.src = m.src; readerImg.alt = m.title; readerBody.textContent = ''; readerModal.classList.remove('hidden'); }
     };
-    window.delMedia = (i) => { state.media.splice(i, 1); saveState(); renderMedia(); };
+    window.delMedia = (i) => { state.media.splice(i, 1); saveState(); renderMedia(); notify('Item removido.'); };
     btnAddMedia.onclick = async () => {
       const title = mediaTitle.value.trim() || 'Conteúdo Multimédia', type = mediaType.value;
       const file = mediaFile.files[0], url = mediaUrl.value.trim();
-      const src = file ? await toDataUrl(file) : url;
-      if (!src) return alert('Indique um URL ou anexe um ficheiro.');
-      state.media.unshift({ title, type, src }); saveState(); renderMedia(); playMedia(0);
+      try {
+        const src = file ? await toDataUrl(file) : url;
+        if (!src || !isSafeMediaSrc(src)) return notify('Indique um URL https:// válido ou anexe um ficheiro até 2 MB.');
+        state.media.unshift({ title, type, src }); saveState(); renderMedia(); playMedia(0); notify('Conteúdo publicado.');
+      } catch (err) { notify(err.message); }
     };
 
     let recorder, chunks = [];
@@ -806,27 +910,31 @@
         recorder.ondataavailable = e => chunks.push(e.data);
         recorder.onstop = async () => {
           stream.getTracks().forEach(t => t.stop());
-          const src = await toDataUrl(new Blob(chunks, { type: 'audio/webm' }));
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          if (blob.size > MAX_FILE_BYTES) return notify('Gravação excede 2 MB.');
+          const src = await toDataUrl(blob);
           state.inbox.unshift({ name: `gravacao-${Date.now()}.webm`, type: 'audio/webm', src });
           saveState(); renderInbox(); recStatus.textContent = 'Guardado na caixa';
         };
         recorder.start(); btnRecStart.disabled = true; btnRecStop.disabled = false; recStatus.textContent = 'A gravar...';
-      } catch { alert('Microfone indisponível ou sem permissão.'); }
+      } catch { notify('Microfone indisponível ou sem permissão.'); }
     };
     btnRecStop.onclick = () => { if (recorder && recorder.state !== 'inactive') recorder.stop(); btnRecStart.disabled = false; btnRecStop.disabled = true; };
 
     inboxUpload.onchange = async (e) => {
       for (const file of e.target.files) {
-        state.inbox.unshift({ name: file.name, type: file.type || 'ficheiro', src: await toDataUrl(file) });
+        try {
+          state.inbox.unshift({ name: file.name, type: file.type || 'ficheiro', src: await toDataUrl(file) });
+        } catch (err) { notify(`${file.name}: ${err.message}`); }
       }
       saveState(); renderInbox();
     };
     function renderInbox() {
       inboxList.innerHTML = state.inbox.map((f, i) => `
         <div class="flex flex-wrap justify-between items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
-          <div><strong>${f.name}</strong> <span class="text-slate-500">(${f.type})</span></div>
+          <div><strong>${escapeHtml(f.name)}</strong> <span class="text-slate-500">(${escapeHtml(f.type)})</span></div>
           <div class="flex gap-1.5">
-            <a href="${f.src}" download="${f.name}" class="px-2.5 py-1 rounded bg-slate-100 font-semibold">Transferir</a>
+            <a href="${escapeHtml(f.src)}" download="${escapeHtml(f.name)}" class="px-2.5 py-1 rounded bg-slate-100 font-semibold">Transferir</a>
             <button type="button" onclick="delInbox(${i})" class="px-2.5 py-1 rounded bg-red-600 text-white font-semibold">×</button>
           </div>
         </div>`).join('') || '<div class="text-xs text-slate-500">Caixa vazia.</div>';
@@ -836,15 +944,15 @@
     function renderAdmin() {
       adminPostsBody.innerHTML = state.posts.map(p => `
         <tr class="border-b border-slate-200">
-          <td class="py-2">${p.title}</td><td class="py-2">${p.category}</td><td class="py-2">${p.date}</td>
+          <td class="py-2">${escapeHtml(p.title)}</td><td class="py-2">${escapeHtml(p.category)}</td><td class="py-2">${escapeHtml(p.date)}</td>
           <td class="py-2 flex gap-1.5">
-            <button type="button" onclick="editPost('${p.id}')" class="px-2.5 py-1 rounded border border-slate-300 text-xs font-semibold">Editar</button>
-            <button type="button" onclick="dupPost('${p.id}')" class="px-2.5 py-1 rounded bg-slate-200 text-xs font-semibold">Duplicar</button>
-            <button type="button" onclick="delPost('${p.id}')" class="px-2.5 py-1 rounded bg-red-600 text-white text-xs font-semibold">Apagar</button>
+            <button type="button" onclick="editPost('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded border border-slate-300 text-xs font-semibold">Editar</button>
+            <button type="button" onclick="dupPost('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded bg-slate-200 text-xs font-semibold">Duplicar</button>
+            <button type="button" onclick="delPost('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded bg-red-600 text-white text-xs font-semibold">Apagar</button>
           </td>
         </tr>`).join('');
-      adminProductsBody.innerHTML = state.products.map(pr => `<tr class="border-b border-slate-200"><td class="py-2 font-semibold">${pr.name}</td><td class="py-2">${pr.line}</td><td class="py-2">${pr.desc}</td></tr>`).join('');
-      adminContactsBody.innerHTML = state.contacts.map(c => `<tr class="border-b border-slate-200"><td class="py-2 font-semibold">${c.name}</td><td class="py-2">${c.email}</td><td class="py-2">${c.msg}</td></tr>`).join('');
+      adminProductsBody.innerHTML = state.products.map(pr => `<tr class="border-b border-slate-200"><td class="py-2 font-semibold">${escapeHtml(pr.name)}</td><td class="py-2">${escapeHtml(pr.line)}</td><td class="py-2">${escapeHtml(pr.desc)}</td></tr>`).join('');
+      adminContactsBody.innerHTML = state.contacts.map(c => `<tr class="border-b border-slate-200"><td class="py-2 font-semibold">${escapeHtml(c.name)}</td><td class="py-2">${escapeHtml(c.email)}</td><td class="py-2">${escapeHtml(c.msg)}</td></tr>`).join('');
       sbUrl.value = state.supabase.url || ''; sbKey.value = state.supabase.key || '';
     }
 
@@ -853,23 +961,28 @@
       const id = postId.value || 'p' + Date.now();
       const existing = state.posts.find(p => p.id === id);
       const file = postImage.files[0];
-      const image = file ? await toDataUrl(file) : (existing?.image || makeCover(postCategory.value, '#0b1f3a', '#c9972e'));
+      let image = existing?.image || makeCover(postCategory.value, '#0b1f3a', '#c9972e');
+      if (file) {
+        try { image = await toDataUrl(file); }
+        catch (err) { return notify(err.message); }
+      }
       const item = { id, title: postTitle.value.trim(), category: postCategory.value, date: postDate.value, summary: postSummary.value.trim(), content: postContent.value.trim(), image };
       state.posts = existing ? state.posts.map(p => p.id === id ? item : p) : [item, ...state.posts];
-      saveState(); renderCategories(); renderPosts(); renderAdmin(); e.target.reset(); postId.value = '';
+      saveState(); renderCategories(); renderPosts(); renderAdmin(); e.target.reset(); postId.value = ''; notify('Publicação guardada.');
     };
     window.editPost = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; postId.value = p.id; postTitle.value = p.title; postCategory.value = p.category; postDate.value = p.date; postSummary.value = p.summary; postContent.value = p.content; location.hash = '#admin'; };
-    window.dupPost = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; state.posts.unshift({ ...clone(p), id: 'p' + Date.now(), title: p.title + ' (Cópia)' }); saveState(); renderCategories(); renderPosts(); renderAdmin(); };
-    window.delPost = (id) => { state.posts = state.posts.filter(p => p.id !== id); saveState(); renderCategories(); renderPosts(); renderAdmin(); };
+    window.dupPost = (id) => { const p = state.posts.find(x => x.id === id); if (!p) return; state.posts.unshift({ ...clone(p), id: 'p' + Date.now(), title: p.title + ' (Cópia)' }); saveState(); renderCategories(); renderPosts(); renderAdmin(); notify('Publicação duplicada.'); };
+    window.delPost = (id) => { state.posts = state.posts.filter(p => p.id !== id); saveState(); renderCategories(); renderPosts(); renderAdmin(); notify('Publicação removida.'); };
     btnResetPostForm.onclick = () => { postForm.reset(); postId.value = ''; };
 
-    productForm.onsubmit = e => { e.preventDefault(); state.products.unshift({ name: prodName.value.trim(), line: prodLine.value.trim(), desc: prodDesc.value.trim() }); saveState(); renderAdmin(); e.target.reset(); };
+    productForm.onsubmit = e => { e.preventDefault(); state.products.unshift({ name: prodName.value.trim(), line: prodLine.value.trim(), desc: prodDesc.value.trim() }); saveState(); renderAdmin(); e.target.reset(); notify('Produto adicionado.'); };
     adminContactForm.onsubmit = e => {
       e.preventDefault();
       const item = { name: contName.value.trim(), email: contEmail.value.trim(), msg: contMsg.value.trim() };
       state.contacts.unshift(item);
       writeLocalState(); renderAdmin(); e.target.reset();
       syncTableToSupabase('contacts', [item]);
+      notify('Contacto registado.');
     };
     contactForm.onsubmit = e => {
       e.preventDefault();
@@ -886,7 +999,15 @@
       };
     });
 
-    const MAX_SUPABASE_IMAGE_LEN = 120000;
+    btnCopySql.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(supabaseSqlCode.textContent);
+        notify('SQL copiado para a área de transferência.');
+      } catch {
+        notify('Selecione e copie o SQL manualmente.');
+      }
+    };
+
     function sanitizePostForSupabase(post) {
       return {
         id: post.id,
@@ -900,14 +1021,23 @@
     }
 
     async function sbRequest(table, method = 'GET', body = null) {
-      const { url, key } = state.supabase;
-      const res = await fetch(`${url.replace(/\/$/, '')}/rest/v1/${table}`, {
-        method,
-        headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' },
-        body: body ? JSON.stringify(body) : null
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return method === 'GET' ? res.json() : true;
+      const { url, key } = state.supabase || {};
+      const cleanUrl = (url || '').trim().replace(/\/$/, '');
+      if (!/^https:\/\/[\w.-]+\.supabase\.co$/i.test(cleanUrl)) throw new Error('URL Supabase inválido');
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const res = await fetch(`${cleanUrl}/rest/v1/${table}`, {
+          method,
+          signal: ctrl.signal,
+          headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' },
+          body: body ? JSON.stringify(body) : null
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return method === 'GET' ? res.json() : true;
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     async function syncTableToSupabase(table, rows) {
@@ -952,22 +1082,41 @@
     btnSaveSb.onclick = async () => {
       state.supabase = { url: sbUrl.value.trim(), key: sbKey.value.trim() }; writeLocalState(); renderAdmin();
       if (!state.supabase.url || !state.supabase.key) { sbStatus.textContent = 'Modo ativo: LocalStorage.'; return; }
-      try { await sbRequest('posts?limit=1'); sbStatus.textContent = 'Ligação Supabase OK.'; }
+      try { await sbRequest('posts?limit=1'); sbStatus.textContent = 'Ligação Supabase OK.'; notify('Ligação Supabase OK.'); }
       catch (err) { sbStatus.textContent = `Falha na ligação (${err.message}). Fallback LocalStorage ativo.`; }
     };
     btnPushSb.onclick = async () => {
-      if (!state.supabase.url || !state.supabase.key) return alert('Configure URL e Anon Key primeiro.');
+      if (!state.supabase.url || !state.supabase.key) return notify('Configure URL e Anon Key primeiro.');
       try {
         await sbRequest('posts', 'POST', state.posts.map(sanitizePostForSupabase));
         await sbRequest('products', 'POST', state.products);
         await sbRequest('contacts', 'POST', state.contacts);
         sbStatus.textContent = 'Sincronização concluída com Supabase.';
+        notify('Sincronizado com Supabase.');
       } catch (err) { sbStatus.textContent = `Erro ao sincronizar: ${err.message}`; }
     };
 
-    btnExportJson.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'tfnc-backup.json'; a.click(); };
-    btnResetSeed.onclick = () => { if (confirm('Repor conteúdos iniciais?')) { state = clone(DEFAULT_STATE); saveState(); renderAll(); } };
-    importJsonFile.onchange = async e => { const f = e.target.files[0]; if (!f) return; state = { ...clone(DEFAULT_STATE), ...JSON.parse(await f.text()) }; saveState(); renderAll(); };
+    btnExportJson.onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'tfnc-backup.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      notify('Backup JSON exportado.');
+    };
+    btnResetSeed.onclick = () => {
+      if (confirm('Repor conteúdos iniciais?')) {
+        state = clone(DEFAULT_STATE); saveState(); renderAll(); notify('Conteúdos repostos.');
+      }
+    };
+    importJsonFile.onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const parsed = JSON.parse(await f.text());
+        state = { ...clone(DEFAULT_STATE), ...parsed, supabase: { ...DEFAULT_STATE.supabase, ...(parsed?.supabase || {}) } };
+        saveState(); renderAll(); notify('Backup importado.');
+      } catch { notify('Ficheiro JSON inválido.'); }
+    };
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { readerModal.classList.add('hidden'); successModal.classList.add('hidden'); }
