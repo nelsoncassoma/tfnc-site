@@ -26,7 +26,6 @@
     .hover\:bg-gold-dark:hover { background-color: #b08222; }
     .chip { border: 1px solid #cbd5e1; background: #f1f5f9; color: #0b1f3a; padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all .15s ease; }
     .chip.active { background: #0b1f3a; color: #ffffff; border-color: #0b1f3a; }
-    .tree { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; background: #0b1f3a; color: #e2e8f0; padding: 14px; border-radius: 12px; white-space: pre-wrap; }
     .sql-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; background: #0b1f3a; color: #e2e8f0; padding: 14px; border-radius: 12px; white-space: pre-wrap; overflow-x: auto; }
   </style>
 </head>
@@ -70,7 +69,7 @@
         <a href="#parceiros" class="mobile-link block py-1.5 text-slate-200 hover:text-gold">Parceiros</a>
         <a href="#noticias" class="mobile-link block py-1.5 text-slate-200 hover:text-gold">Notícias e Publicações</a>
         <a href="#multimidia" class="mobile-link block py-1.5 text-slate-200 hover:text-gold">Centro Multimédia</a>
-        <a href="#estrutura" class="mobile-link block py-1.5 text-slate-200 hover:text-gold">Estrutura TF-NC</a>
+        <a href="#conformidade" class="mobile-link block py-1.5 text-slate-200 hover:text-gold">Conformidade &amp; Backup</a>
         <a href="#admin" class="mobile-link block py-1.5 text-slate-200 hover:text-gold">Painel de Administração</a>
         <a href="#faq" class="mobile-link block py-1.5 text-slate-200 hover:text-gold">FAQ</a>
         <a href="#contactos" class="mobile-link block text-center py-2.5 rounded-lg bg-gold text-navy font-semibold mt-2">Contactos &amp; Parcerias</a>
@@ -377,7 +376,7 @@
       <div class="mb-8">
         <div class="text-gold font-bold text-xs uppercase tracking-widest">Áudio, Vídeo &amp; Troca</div>
         <h2 class="text-3xl font-extrabold text-navy mt-1">Centro Multimédia &amp; Troca de Ficheiros</h2>
-        <p class="text-slate-600 text-sm mt-1">Publicar, ouvir e ver vídeos/áudios (incluindo YouTube/Vimeo), gravar voz e receber/enviar ficheiros.</p>
+        <p class="text-slate-600 text-sm mt-1">Publicar, ouvir e ver vídeos/áudios (incluindo YouTube/Vimeo), gravar voz e vídeo com cronómetro e trocar ficheiros.</p>
       </div>
 
       <div class="grid lg:grid-cols-2 gap-6">
@@ -387,6 +386,22 @@
             <iframe id="embedFrame" class="w-full h-full" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
           <video id="mainVideo" controls playsinline class="w-full rounded-xl bg-black max-h-64"></video>
+
+          <!-- Controlos melhorados do leitor de vídeo -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button id="btnRewind10" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold hover:bg-slate-100">-10s</button>
+            <button id="btnForward10" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold hover:bg-slate-100">+10s</button>
+            <select id="videoSpeed" aria-label="Velocidade de reprodução" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+            </select>
+            <button id="btnPip" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold hover:bg-slate-100">PiP</button>
+            <button id="btnFullscreen" type="button" class="px-2.5 py-1.5 rounded-lg bg-navy text-white font-semibold hover:opacity-95">Ecrã Inteiro</button>
+          </div>
+
           <audio id="mainAudio" controls class="w-full"></audio>
 
           <div class="grid sm:grid-cols-2 gap-3">
@@ -405,34 +420,55 @@
           <div id="mediaList" class="space-y-2"></div>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
-          <h3 class="font-bold text-navy text-lg">Gravador de Voz &amp; Caixa Bidirecional</h3>
-          <div class="flex flex-wrap items-center gap-3">
-            <button id="btnRecStart" type="button" class="px-4 py-2.5 rounded-xl bg-navy text-white font-bold text-sm">Gravar Áudio</button>
-            <button id="btnRecStop" type="button" disabled class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-bold text-sm disabled:opacity-40">Parar</button>
-            <span id="recStatus" class="text-xs text-slate-600 font-medium">Pronto</span>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-5">
+          <!-- Gravador de Voz com Cronómetro -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-navy text-base">Gravador de Voz</h3>
+              <span id="audioTimer" class="font-mono text-sm font-extrabold text-navy bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full">00:00</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnRecStart" type="button" class="px-4 py-2 rounded-xl bg-navy text-white font-bold text-xs">Gravar Áudio</button>
+              <button id="btnRecPause" type="button" disabled class="px-3.5 py-2 rounded-xl bg-amber-500 text-navy font-bold text-xs disabled:opacity-40">Pausar</button>
+              <button id="btnRecStop" type="button" disabled class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs disabled:opacity-40">Parar</button>
+              <span id="recStatus" class="text-xs text-slate-600 font-medium">Pronto</span>
+            </div>
           </div>
-          <div>
-            <label for="inboxUpload" class="block text-xs font-semibold text-slate-700 mb-1.5">Receber / Enviar (fotos, imagens, áudio e vídeo — até 2 MB por ficheiro):</label>
+
+          <!-- Gravador de Vídeo com Cronómetro -->
+          <div class="pt-4 border-t border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-navy text-base">Gravador de Vídeo</h3>
+              <span id="videoTimer" class="font-mono text-sm font-extrabold text-white bg-navy px-2.5 py-0.5 rounded-full">00:00</span>
+            </div>
+            <video id="camPreview" autoplay muted playsinline class="hidden w-full rounded-xl bg-black max-h-48"></video>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnVidStart" type="button" class="px-4 py-2 rounded-xl bg-navy text-white font-bold text-xs">Gravar Vídeo</button>
+              <button id="btnVidStop" type="button" disabled class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-xs disabled:opacity-40">Parar Vídeo</button>
+              <span id="vidStatus" class="text-xs text-slate-600 font-medium">Pronto</span>
+            </div>
+          </div>
+
+          <!-- Caixa Bidirecional -->
+          <div class="pt-4 border-t border-slate-200 space-y-2.5">
+            <label for="inboxUpload" class="block text-xs font-semibold text-slate-700">Caixa Bidirecional (fotos, áudio e vídeo — até 2 MB por ficheiro):</label>
             <input id="inboxUpload" type="file" multiple accept="image/*,audio/*,video/*" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <div id="inboxList" class="space-y-2"></div>
           </div>
-          <div id="inboxList" class="space-y-2"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Conformidade & Estrutura -->
-  <section id="estrutura" class="py-16 bg-navy text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-7 space-y-4">
-        <div class="text-gold font-bold text-xs uppercase tracking-widest">Transparência, Compliance &amp; Arquitetura</div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold">Documentação Institucional &amp; Estrutura TF-NC/</h2>
-        <div class="tree">TF-NC/
-├── index.html
-├── assets/ (css, js, images, documents)
-├── admin/ (index, dashboard, noticias, produtos, contactos, utilizadores)
-└── config/supabase.js</div>
+  <!-- Conformidade & Backup -->
+  <section id="conformidade" class="py-16 bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <div class="text-gold font-bold text-xs uppercase tracking-widest">Transparência, Compliance &amp; Continuidade</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Documentação Institucional &amp; Cópia de Segurança</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Exporte um backup completo em JSON para arquivo interno ou reponha os conteúdos iniciais sempre que necessário.
+        </p>
       </div>
       <div class="lg:col-span-5 flex flex-col gap-3">
         <button id="btnExportJson" type="button" class="px-5 py-3 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-dark transition">
@@ -693,6 +729,12 @@ create policy "public_write_contacts" on public.contacts for insert with check (
       _toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
     }
 
+    const fmtTimer = (sec) => {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    };
+
     const makeCover = (label, c1, c2) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="420" fill="url(#g)"/><text x="40" y="220" fill="#fff" font-family="sans-serif" font-size="40" font-weight="700">${escapeHtml(label)}</text></svg>`
     );
@@ -870,6 +912,24 @@ create policy "public_write_contacts" on public.contacts for insert with check (
       if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
       return '';
     };
+
+    // Controlos do leitor de vídeo
+    btnRewind10.onclick = () => { mainVideo.currentTime = Math.max(0, (mainVideo.currentTime || 0) - 10); };
+    btnForward10.onclick = () => { mainVideo.currentTime = (mainVideo.currentTime || 0) + 10; };
+    videoSpeed.onchange = () => { mainVideo.playbackRate = Number(videoSpeed.value) || 1; };
+    btnFullscreen.onclick = async () => {
+      const target = !embedWrap.classList.contains('hidden') ? embedWrap : mainVideo;
+      try { await (target.requestFullscreen || target.webkitRequestFullscreen)?.call(target); }
+      catch { notify('Ecrã inteiro indisponível neste dispositivo.'); }
+    };
+    btnPip.onclick = async () => {
+      try {
+        if (document.pictureInPictureElement) await document.exitPictureInPicture();
+        else if (mainVideo.requestPictureInPicture) await mainVideo.requestPictureInPicture();
+        else notify('PiP não suportado neste navegador.');
+      } catch { notify('Não foi possível ativar PiP.'); }
+    };
+
     function renderMedia() {
       mediaList.innerHTML = state.media.map((m, i) => `
         <div class="flex flex-wrap justify-between items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">
@@ -886,7 +946,7 @@ create policy "public_write_contacts" on public.contacts for insert with check (
       if (m.type === 'video') {
         const emb = toEmbedUrl(m.src);
         if (emb) { embedFrame.src = emb; embedWrap.classList.remove('hidden'); }
-        else { mainVideo.src = m.src; mainVideo.play().catch(()=>{}); }
+        else { mainVideo.src = m.src; mainVideo.playbackRate = Number(videoSpeed.value) || 1; mainVideo.play().catch(()=>{}); }
       }
       if (m.type === 'audio') { mainAudio.src = m.src; mainAudio.play().catch(()=>{}); }
       if (m.type === 'image') { readerTitle.textContent = m.title; readerMeta.textContent = 'Imagem Multimédia'; readerImg.src = m.src; readerImg.alt = m.title; readerBody.textContent = ''; readerModal.classList.remove('hidden'); }
@@ -902,13 +962,20 @@ create policy "public_write_contacts" on public.contacts for insert with check (
       } catch (err) { notify(err.message); }
     };
 
-    let recorder, chunks = [];
+    // Gravador de voz com cronómetro e pausa
+    let recorder, chunks = [], audioSec = 0, audioInterval = null;
+    const startAudioInterval = () => {
+      clearInterval(audioInterval);
+      audioInterval = setInterval(() => { audioSec += 1; audioTimer.textContent = fmtTimer(audioSec); }, 1000);
+    };
     btnRecStart.onclick = async () => {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        chunks = []; recorder = new MediaRecorder(stream);
+        chunks = []; audioSec = 0; audioTimer.textContent = '00:00';
+        recorder = new MediaRecorder(stream);
         recorder.ondataavailable = e => chunks.push(e.data);
         recorder.onstop = async () => {
+          clearInterval(audioInterval);
           stream.getTracks().forEach(t => t.stop());
           const blob = new Blob(chunks, { type: 'audio/webm' });
           if (blob.size > MAX_FILE_BYTES) return notify('Gravação excede 2 MB.');
@@ -916,10 +983,56 @@ create policy "public_write_contacts" on public.contacts for insert with check (
           state.inbox.unshift({ name: `gravacao-${Date.now()}.webm`, type: 'audio/webm', src });
           saveState(); renderInbox(); recStatus.textContent = 'Guardado na caixa';
         };
-        recorder.start(); btnRecStart.disabled = true; btnRecStop.disabled = false; recStatus.textContent = 'A gravar...';
+        recorder.start(); startAudioInterval();
+        btnRecStart.disabled = true; btnRecPause.disabled = false; btnRecStop.disabled = false;
+        btnRecPause.textContent = 'Pausar'; recStatus.textContent = 'A gravar...';
       } catch { notify('Microfone indisponível ou sem permissão.'); }
     };
-    btnRecStop.onclick = () => { if (recorder && recorder.state !== 'inactive') recorder.stop(); btnRecStart.disabled = false; btnRecStop.disabled = true; };
+    btnRecPause.onclick = () => {
+      if (!recorder) return;
+      if (recorder.state === 'recording') {
+        recorder.pause(); clearInterval(audioInterval);
+        btnRecPause.textContent = 'Retomar'; recStatus.textContent = 'Em pausa';
+      } else if (recorder.state === 'paused') {
+        recorder.resume(); startAudioInterval();
+        btnRecPause.textContent = 'Pausar'; recStatus.textContent = 'A gravar...';
+      }
+    };
+    btnRecStop.onclick = () => {
+      if (recorder && recorder.state !== 'inactive') recorder.stop();
+      clearInterval(audioInterval);
+      btnRecStart.disabled = false; btnRecPause.disabled = true; btnRecStop.disabled = true; btnRecPause.textContent = 'Pausar';
+    };
+
+    // Gravador de vídeo com cronómetro
+    let vidRecorder, vidChunks = [], vidStream = null, vidSec = 0, vidInterval = null;
+    btnVidStart.onclick = async () => {
+      try {
+        vidStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        camPreview.srcObject = vidStream; camPreview.classList.remove('hidden');
+        vidChunks = []; vidSec = 0; videoTimer.textContent = '00:00';
+        vidRecorder = new MediaRecorder(vidStream);
+        vidRecorder.ondataavailable = e => vidChunks.push(e.data);
+        vidRecorder.onstop = async () => {
+          clearInterval(vidInterval);
+          vidStream.getTracks().forEach(t => t.stop());
+          camPreview.srcObject = null; camPreview.classList.add('hidden');
+          const blob = new Blob(vidChunks, { type: 'video/webm' });
+          if (blob.size > MAX_FILE_BYTES) return notify('Vídeo excede 2 MB.');
+          const src = await toDataUrl(blob);
+          state.inbox.unshift({ name: `video-${Date.now()}.webm`, type: 'video/webm', src });
+          saveState(); renderInbox(); vidStatus.textContent = 'Vídeo guardado na caixa';
+        };
+        vidRecorder.start();
+        vidInterval = setInterval(() => { vidSec += 1; videoTimer.textContent = fmtTimer(vidSec); }, 1000);
+        btnVidStart.disabled = true; btnVidStop.disabled = false; vidStatus.textContent = 'A gravar vídeo...';
+      } catch { notify('Câmara/microfone indisponível ou sem permissão.'); }
+    };
+    btnVidStop.onclick = () => {
+      if (vidRecorder && vidRecorder.state !== 'inactive') vidRecorder.stop();
+      clearInterval(vidInterval);
+      btnVidStart.disabled = false; btnVidStop.disabled = true;
+    };
 
     inboxUpload.onchange = async (e) => {
       for (const file of e.target.files) {
